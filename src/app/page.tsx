@@ -4,12 +4,22 @@ import {
   ArrowRight,
   Ban,
   CheckCircle2,
+  ClipboardList,
   ExternalLink,
   FileCheck2,
+  FileText,
+  Globe,
+  Landmark,
   Lock,
   MessageCircle,
+  Mic,
+  Palette,
   Play,
+  Radar,
+  Receipt,
+  Route,
   Scale,
+  ScanLine,
   ShieldCheck,
   Sparkles,
   Wrench,
@@ -23,10 +33,28 @@ import {
 import { FaqAccordion } from "@/components/FaqAccordion";
 import {
   LEGAL_ROUTES,
+  OPERIX_MODULES,
   PLANS,
   SITE,
   WALKTHROUGHS,
+  type ModuleIconName,
 } from "@/lib/site-config";
+
+const MODULE_ICONS: Record<
+  ModuleIconName,
+  React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>
+> = {
+  radar: Radar,
+  "file-text": FileText,
+  landmark: Landmark,
+  receipt: Receipt,
+  globe: Globe,
+  route: Route,
+  scan: ScanLine,
+  palette: Palette,
+  clipboard: ClipboardList,
+  mic: Mic,
+};
 
 const SOFTWARE_APPLICATION_JSON_LD = {
   "@context": "https://schema.org",
@@ -77,27 +105,27 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b opx-border opx-canvas">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
               <div className="opx-gold-badge inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wide uppercase">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Built for Trades, Workshops, Salons &amp; Solo Operators</span>
               </div>
 
-              <h1 className="mt-5 text-3xl font-extrabold tracking-tight opx-heading sm:text-5xl sm:leading-[1.08]">
+              <h1 className="mt-4 text-3xl font-extrabold tracking-tight opx-heading sm:text-5xl sm:leading-[1.08]">
                 Quotes, CRM, Receipts, Mileage &amp; Google Discovery — All in
                 One Biz OS
               </h1>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed opx-body sm:text-lg">
+              <p className="mt-4 max-w-xl text-base leading-relaxed opx-body sm:text-lg">
                 Stop juggling scattered spreadsheets, paper slips, and 4–6
-                separate subscriptions. Run quoting, invoicing, client records,
-                Snap Receipt capture, reference mileage logs, and workshop
+                separate subscriptions. Run leads, quoting, invoicing, Snap
+                Receipt capture, SARS 2026/27 mileage logs, and workshop
                 estimating from one fast workspace on Web, Android, and iOS.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
+              <div className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
                 <Link
                   href="#pricing"
                   className="opx-btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-6 text-base"
@@ -121,7 +149,7 @@ export default function HomePage() {
                 {SITE.trustMicrocopy}
               </p>
 
-              <div className="mt-7 grid grid-cols-2 gap-3 border-t opx-border pt-6 sm:grid-cols-3">
+              <div className="mt-6 grid grid-cols-2 gap-3 border-t opx-border pt-5 sm:grid-cols-3">
                 <div>
                   <p className="text-sm font-extrabold opx-heading">
                     Zero Ad Pixels
@@ -152,8 +180,9 @@ export default function HomePage() {
             <div className="lg:col-span-6">
               <AssetSlot
                 name="hero-operix-ui.webp"
+                variant="hero"
                 priority
-                caption="Operix: Quotes, CRM & Biz OS — live mobile & desktop command workspace at operix.shongololodigital.com"
+                caption="Operix Command Dashboard — open leads, pending quotes, unbilled time & cleared revenue at operix.shongololodigital.com"
               />
             </div>
           </div>
@@ -169,24 +198,27 @@ export default function HomePage() {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <p className="text-xs font-bold tracking-wider text-[#7A5A16] uppercase dark:text-[#C8A24A]">
-                What You Get When You Pay
+                What You Get Inside Operix
               </p>
               <h2 className="mt-2 text-2xl font-extrabold tracking-tight opx-heading sm:text-4xl">
-                Two Clear Plans. Zero Hidden Add-Ons.
+                Everything Inside Operix — Two Clear Plans, Zero Hidden Add-Ons
               </h2>
               <p className="mt-3 text-base leading-relaxed opx-body">
-                Start solo on the road or run a full multi-user workshop and
-                field crew. Toggle ZAR or USD below to inspect live plan rates.
+                Solo covers all 7 core operator modules from leads to tax packs.
+                Business &amp; Workshop OS unlocks the complete 10-module suite
+                with AI Site Scanner, 60-Style Lookbook, and multi-user crew
+                dispatch.
               </p>
             </div>
             <CurrencySelectorBar />
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {/* Compact 2-Plan Quick Compare (full itemized list stays in #pricing) */}
+          <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-2">
             {PLANS.map((plan) => (
               <div
                 key={plan.id}
-                className={`flex flex-col justify-between rounded-2xl border p-6 sm:p-8 ${
+                className={`flex flex-col justify-between gap-5 rounded-2xl border p-5 sm:p-6 ${
                   plan.featured
                     ? "border-[#9E7827] opx-canvas shadow-md"
                     : "opx-border opx-canvas"
@@ -201,46 +233,44 @@ export default function HomePage() {
                       <span className="opx-gold-badge rounded-full px-3 py-0.5 text-xs font-bold">
                         {plan.badge}
                       </span>
-                    ) : null}
+                    ) : (
+                      <span className="rounded-full border opx-border opx-surface px-3 py-0.5 text-xs font-bold opx-heading">
+                        7 Core Modules
+                      </span>
+                    )}
                   </div>
 
-                  <h3 className="mt-3 text-xl font-extrabold opx-heading sm:text-2xl">
-                    {plan.name}
-                  </h3>
-                  <p className="mt-1.5 text-sm opx-body">{plan.subtitle}</p>
+                  <div className="mt-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                    <div>
+                      <h3 className="text-lg font-extrabold opx-heading sm:text-xl">
+                        {plan.name}
+                      </h3>
+                      <p className="mt-1 text-sm opx-body">{plan.subtitle}</p>
+                    </div>
+                  </div>
 
-                  <div className="mt-5 border-y opx-border py-4">
+                  <div className="mt-4 border-t opx-border pt-4">
                     <PlanPriceDisplay planId={plan.id} />
                   </div>
-
-                  <ul className="mt-6 space-y-3">
-                    {plan.highlights.map((feature) => (
-                      <li
-                        key={feature}
-                        className="flex items-start gap-3 text-sm leading-relaxed opx-body"
-                      >
-                        <CheckCircle2
-                          className="mt-0.5 h-5 w-5 shrink-0 text-[#9E7827] dark:text-[#C8A24A]"
-                          aria-hidden="true"
-                        />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
 
-                <div className="mt-8">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-xs font-semibold opx-body">
+                    {plan.id === "solo"
+                      ? "Includes all 7 Solo & Business modules below"
+                      : "Includes all 10 modules + AI Site Scanner & team dispatch"}
+                  </p>
                   <a
                     href={plan.checkoutUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`${
                       plan.featured ? "opx-btn-primary" : "opx-btn-secondary"
-                    } inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 text-sm sm:text-base`}
+                    } inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 text-sm`}
                   >
                     <span>
-                      Start 14-Day Free Trial (
-                      {plan.id === "solo" ? "Solo" : "Business & Workshop OS"})
+                      Start Free Trial (
+                      {plan.id === "solo" ? "Solo" : "Business OS"})
                     </span>
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   </a>
@@ -249,24 +279,119 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* Typed Phase-2 Module Preview Slots */}
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-            <AssetSlot
-              name="shot-quotes.webp"
-              caption="Branded quotes, CRM history, and instant invoice conversion"
-            />
-            <AssetSlot
-              name="shot-receipts.webp"
-              caption="Snap Receipt capture and SARS 2026/27 & global mileage logbook"
-            />
-            <AssetSlot
-              name="shot-scanner.webp"
-              caption="AI Site Scanner, 5-Layer Materials List, and Workshop BOM workflows"
-            />
-            <AssetSlot
-              name="shot-discovery.webp"
-              caption="Google Public Page discovery plus 60-Style Lookbook & Try-On"
-            />
+          {/* Complete 10-Module Directory */}
+          <div className="mt-14">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-bold tracking-wider text-[#7A5A16] uppercase dark:text-[#C8A24A]">
+                  Complete Functions &amp; Modules Directory
+                </p>
+                <h3 className="mt-1.5 text-xl font-extrabold tracking-tight opx-heading sm:text-2xl">
+                  Everything Inside Operix (10 Integrated Modules)
+                </h3>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="inline-flex items-center rounded-full border border-[#CBD5E1] bg-[#FAF6EE] px-3 py-1 font-bold text-[#0F172A] dark:border-[#334155] dark:bg-[#0F172A] dark:text-[#F8FAFC]">
+                  Solo &amp; Business (7)
+                </span>
+                <span className="opx-gold-badge inline-flex items-center rounded-full px-3 py-1 font-bold">
+                  Business &amp; Workshop OS (3)
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+              {OPERIX_MODULES.map((mod) => {
+                const Icon = MODULE_ICONS[mod.icon];
+                const isBusinessOnly =
+                  mod.planBadge === "Business & Workshop OS";
+                return (
+                  <article
+                    key={mod.id}
+                    className={`flex gap-4 rounded-2xl border p-5 transition-colors ${
+                      mod.featured
+                        ? "border-[#9E7827] opx-canvas shadow-sm"
+                        : "opx-border opx-canvas hover:border-[#9E7827]/70"
+                    }`}
+                  >
+                    <div
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
+                        mod.featured || isBusinessOnly
+                          ? "border-[#9E7827] bg-[#C8A24A]/15 text-[#7A5A16] dark:text-[#C8A24A]"
+                          : "opx-border opx-surface text-[#7A5A16] dark:text-[#C8A24A]"
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden={true} />
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono text-[11px] font-bold tracking-wider text-[#7A5A16] dark:text-[#C8A24A]">
+                          MODULE {mod.number}
+                          {mod.featured ? " • CORE PIPELINE" : ""}
+                        </span>
+                        <span
+                          className={
+                            isBusinessOnly
+                              ? "opx-gold-badge inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                              : "inline-flex items-center rounded-full border border-[#CBD5E1] bg-[#FAF6EE] px-2.5 py-0.5 text-[11px] font-bold text-[#0F172A] dark:border-[#334155] dark:bg-[#0F172A] dark:text-[#F8FAFC]"
+                          }
+                        >
+                          {mod.planBadge}
+                        </span>
+                      </div>
+
+                      <h4 className="mt-1.5 text-base font-extrabold leading-snug opx-heading">
+                        {mod.title}
+                      </h4>
+                      <p className="mt-1.5 text-sm leading-relaxed opx-body">
+                        {mod.description}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Expanded Click-to-Zoom App Screenshots */}
+          <div className="mt-14">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold tracking-wider text-[#7A5A16] uppercase dark:text-[#C8A24A]">
+                Real Operix Interface
+              </p>
+              <h3 className="mt-1.5 text-xl font-extrabold tracking-tight opx-heading sm:text-2xl">
+                Inspect Live App Screens — Click Any View to Expand
+              </h3>
+              <p className="mt-1.5 text-sm opx-body">
+                Every screen below is captured directly from Operix with zero
+                mocked placeholders. Tap any preview to inspect details full
+                size.
+              </p>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+              <AssetSlot
+                name="shot-quotes.webp"
+                variant="module"
+                caption="Branded 30-day quotes, estimates, proforma & instant invoice conversion"
+              />
+              <AssetSlot
+                name="shot-receipts.webp"
+                variant="module"
+                caption="Finance & Tax workspace with Snap Business Receipt, CSV/PDF tax packs & SARS 2026/27 engine"
+              />
+              <AssetSlot
+                name="shot-scanner.webp"
+                variant="module"
+                caption="AI Site Scanner with Trade Diagnostic, Visual Style Matcher & 30km regional supplier radar"
+              />
+              <AssetSlot
+                name="shot-discovery.webp"
+                variant="module"
+                caption="Google & Public Page discovery with 100% Anti-Spam Readiness Gate, QR code & review booster"
+              />
+            </div>
           </div>
         </div>
       </section>

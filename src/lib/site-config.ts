@@ -48,11 +48,11 @@ export const PLANS: readonly PlanDefinition[] = [
     checkoutUrl: "https://whop.com/checkout/plan_RsroB6pXEWZSD",
     audience: "Single-operator command center",
     highlights: [
-      "Branded quotes & rapid client invoices from mobile or desktop",
-      "Built-in CRM with job history, follow-ups, and permissioned WhatsApp alerts",
-      "Snap Receipt expense capture with searchable digital records",
-      "Reference mileage logbook structured for SARS 2026/27 & global tax prep",
-      "Google Public Page for local search discovery & direct client enquiries",
+      "Leads, CRM & Lead Radar with 1-tap permissioned WhatsApp follow-ups",
+      "Branded 30-day quotes, estimates, proforma & VAT/Non-VAT invoices",
+      "Snap Receipt & SARS 2026/27 + global isolated Business/Personal tax engine",
+      "Fleet mileage logbook, multi-stop route planner & quick voice notes",
+      "Google Public Page with Anti-Spam Readiness Gate & QR review booster",
     ],
     featured: false,
   },
@@ -68,13 +68,131 @@ export const PLANS: readonly PlanDefinition[] = [
     checkoutUrl: "https://whop.com/checkout/plan_NJSgS75NX8KbF",
     audience: "Multi-user teams, workshops & multi-service operations",
     highlights: [
-      "Everything in Solo plus multi-user team dispatch & role coordination",
-      "Workshop & Bill of Materials (BOM) job costing workflows",
-      "AI Site Scanner & 5-Layer Materials List for faster field estimating",
-      "60-Style Lookbook & Try-On for salons, styling studios, and visual trades",
-      "Multi-stop route planner & advanced operational reporting",
+      "Everything in Solo (all 7 core operator modules included)",
+      "AI Site Scanner & 5-Layer Materials List (BOM) with regional pricing",
+      "Job cards, workshop production lists, unbilled time & multi-user dispatch",
+      "Visual Style Matcher & 60-Style Lookbook for salons & visual trades",
+      "Full document vault, bank reconciliation & team operational reporting",
     ],
     featured: true,
+  },
+] as const;
+
+export type ModulePlanTier = "Solo & Business" | "Business & Workshop OS";
+
+export type ModuleIconName =
+  | "radar"
+  | "file-text"
+  | "landmark"
+  | "receipt"
+  | "globe"
+  | "route"
+  | "scan"
+  | "palette"
+  | "clipboard"
+  | "mic";
+
+export interface OperixModuleItem {
+  id: string;
+  number: string;
+  title: string;
+  planBadge: ModulePlanTier;
+  description: string;
+  icon: ModuleIconName;
+  featured?: boolean;
+}
+
+export const OPERIX_MODULES: readonly OperixModuleItem[] = [
+  {
+    id: "leads-crm",
+    number: "01",
+    title: "Leads, CRM & Lead Radar",
+    planBadge: "Solo & Business",
+    description:
+      "Capture inbound inquiries, track hot/warm/cold stages, follow up in 1 tap on WhatsApp, and discover local B2B/trade leads nearby.",
+    icon: "radar",
+    featured: true,
+  },
+  {
+    id: "quotes-estimates",
+    number: "02",
+    title: "Quotes, Estimates & Proforma",
+    planBadge: "Solo & Business",
+    description:
+      "Build itemized, branded 30-day quotations, estimates, and proforma invoices with live margin checks and 1-tap PDF sharing.",
+    icon: "file-text",
+  },
+  {
+    id: "invoices-reconciliation",
+    number: "03",
+    title: "Invoices & Bank Reconciliation",
+    planBadge: "Solo & Business",
+    description:
+      "Convert accepted quotes into VAT or Non-VAT compliant invoices, track deposits & unpaid balances, and reconcile bank statements.",
+    icon: "landmark",
+  },
+  {
+    id: "snap-receipt-tax",
+    number: "04",
+    title: "Snap Receipt & 2026/27 Tax Engine",
+    planBadge: "Solo & Business",
+    description:
+      "Snap slips or upload PDFs/WhatsApp receipts into isolated Business & Personal tax ledgers aligned to SARS 2026/27 & global tax schedules.",
+    icon: "receipt",
+  },
+  {
+    id: "google-discovery",
+    number: "05",
+    title: "Google & Public Page Discovery",
+    planBadge: "Solo & Business",
+    description:
+      "Publish an SEO-ready business profile with an Anti-Spam Readiness Gate, QR code, and policy-safe Google Review booster.",
+    icon: "globe",
+  },
+  {
+    id: "fleet-mileage",
+    number: "06",
+    title: "Fleet Mileage & Multi-Stop Route Planner",
+    planBadge: "Solo & Business",
+    description:
+      "Log SARS-compliant business trips and optimize multi-stop site visits to cut fuel waste.",
+    icon: "route",
+  },
+  {
+    id: "ai-site-scanner",
+    number: "07",
+    title: "AI Site Scanner & 5-Layer Materials List (BOM)",
+    planBadge: "Business & Workshop OS",
+    description:
+      "Snap a site fault or custom build photo to generate technical diagnostics, regional supplier pricing, and a 5-layer Bill of Materials.",
+    icon: "scan",
+  },
+  {
+    id: "visual-style-matcher",
+    number: "08",
+    title: "Visual Style Matcher & 60-Style Lookbook",
+    planBadge: "Business & Workshop OS",
+    description:
+      "Privacy-safe on-device lookbook and virtual try-on for salons, grooming, and client consultations.",
+    icon: "palette",
+  },
+  {
+    id: "job-cards-dispatch",
+    number: "09",
+    title: "Job Cards, Production Lists & Team Dispatch",
+    planBadge: "Business & Workshop OS",
+    description:
+      "Assign jobs, track workshop production stages, log unbilled time, and coordinate multi-user crews.",
+    icon: "clipboard",
+  },
+  {
+    id: "voice-notes-vault",
+    number: "10",
+    title: "Quick Voice Notes & Document Vault",
+    planBadge: "Solo & Business",
+    description:
+      "Dictate site notes on the move and keep archived quotes, invoices, and tax packs organized in one place.",
+    icon: "mic",
   },
 ] as const;
 

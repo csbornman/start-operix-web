@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import React from "react";
+import { ExpandableScreenshot } from "@/components/ExpandableScreenshot";
 
 export type AssetSlotName =
   | "crest-shongololo.png"
@@ -146,6 +147,7 @@ export interface AssetSlotProps {
   imgClassName?: string;
   priority?: boolean;
   caption?: string;
+  variant?: "hero" | "module";
 }
 
 export function AssetSlot({
@@ -155,6 +157,7 @@ export function AssetSlot({
   imgClassName,
   priority = false,
   caption,
+  variant,
 }: AssetSlotProps) {
   const meta = SLOT_METADATA[name];
   const resolvedAlt = alt ?? meta.defaultAlt;
@@ -179,27 +182,20 @@ export function AssetSlot({
   }
 
   if (exists) {
+    const resolvedVariant =
+      variant ?? (name === "hero-operix-ui.webp" ? "hero" : "module");
     return (
-      <figure
-        className={`overflow-hidden rounded-2xl border opx-border bg-[#07090E] ${className ?? ""}`}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`/assets/${name}`}
-          alt={resolvedAlt}
-          decoding="async"
-          loading={priority ? "eager" : "lazy"}
-          className={
-            imgClassName ??
-            `w-full ${meta.aspectClass} object-cover object-top`
-          }
-        />
-        {caption ? (
-          <figcaption className="border-t border-[#1E293B] bg-[#0F172A] px-4 py-2.5 text-xs text-[#CBD5E1]">
-            {caption}
-          </figcaption>
-        ) : null}
-      </figure>
+      <ExpandableScreenshot
+        src={`/assets/${name}`}
+        alt={resolvedAlt}
+        label={meta.label}
+        eyebrow={meta.eyebrow}
+        caption={caption}
+        priority={priority}
+        variant={resolvedVariant}
+        className={className}
+        imgClassName={imgClassName}
+      />
     );
   }
 

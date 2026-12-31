@@ -26,7 +26,7 @@ export function SiteFooter({ crest }: { crest: React.ReactNode }) {
             <div className="mt-5 flex flex-wrap gap-2.5">
               <a
                 href={`mailto:${SITE.email}`}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border opx-border opx-canvas px-3.5 text-sm font-medium opx-heading transition-colors hover:border-[#9E7827]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border opx-border opx-canvas px-3.5 text-sm font-medium opx-heading transition-colors hover:border-[#8A661D]"
               >
                 <Mail className="h-4 w-4 text-[#9E7827] dark:text-[#C8A24A]" aria-hidden="true" />
                 <span>{SITE.email}</span>
@@ -35,7 +35,7 @@ export function SiteFooter({ crest }: { crest: React.ReactNode }) {
                 href={SITE.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border opx-border opx-canvas px-3.5 text-sm font-medium opx-heading transition-colors hover:border-[#9E7827]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border opx-border opx-canvas px-3.5 text-sm font-medium opx-heading transition-colors hover:border-[#8A661D]"
               >
                 <MessageCircle className="h-4 w-4 text-[#9E7827] dark:text-[#C8A24A]" aria-hidden="true" />
                 <span>WhatsApp Support ({SITE.phoneDisplay})</span>

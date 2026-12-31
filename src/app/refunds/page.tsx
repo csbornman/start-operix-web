@@ -86,7 +86,7 @@ export default function RefundsPage() {
             Email:{" "}
             <a
               href={`mailto:${SITE.email}`}
-              className="font-semibold underline decoration-[#9E7827] underline-offset-2 opx-heading"
+              className="font-semibold underline decoration-[#8A661D] underline-offset-2 opx-heading"
             >
               {SITE.email}
             </a>
@@ -97,7 +97,7 @@ export default function RefundsPage() {
               href={SITE.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold underline decoration-[#9E7827] underline-offset-2 opx-heading"
+              className="font-semibold underline decoration-[#8A661D] underline-offset-2 opx-heading"
             >
               {SITE.phoneDisplay}
             </a>

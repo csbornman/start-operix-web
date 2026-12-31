@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import React from "react";
 import "./globals.css";
 import { AssetSlot } from "@/components/AssetSlot";
+import { GooglePlayToastHost } from "@/components/GooglePlayBadge";
 import { PreferencesProvider } from "@/components/PreferencesProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -77,7 +78,7 @@ export default function RootLayout({
         <PreferencesProvider>
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-[#C8A24A] focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-[#07090E]"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:border focus:border-[#8A661D] focus:bg-[linear-gradient(135deg,#9E7827_0%,#C8A24A_48%,#8A661D_100%)] focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-[#07090E] focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
           >
             Skip to main content
           </a>
@@ -101,6 +102,7 @@ export default function RootLayout({
               />
             }
           />
+          <GooglePlayToastHost />
         </PreferencesProvider>
       </body>
     </html>

@@ -100,7 +100,7 @@ export default function TermsPage() {
             href={SITE.agencyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold underline decoration-[#9E7827] underline-offset-2 opx-heading"
+            className="font-semibold underline decoration-[#8A661D] underline-offset-2 opx-heading"
           >
             {SITE.agencyUrl}
           </a>

@@ -51,7 +51,7 @@ export function SiteHeader({ crest }: { crest: React.ReactNode }) {
             onClick={toggleCurrency}
             aria-label={`Switch display currency. Current currency: ${currency}`}
             title="Toggle ZAR / USD display currency"
-            className="inline-flex min-h-[44px] min-w-[68px] items-center justify-center rounded-xl border opx-border opx-surface px-3 text-xs font-bold tracking-wide opx-heading transition-colors hover:border-[#9E7827]"
+            className="inline-flex min-h-[44px] min-w-[68px] items-center justify-center rounded-xl border opx-border opx-surface px-3 text-xs font-bold tracking-wide opx-heading transition-colors hover:border-[#8A661D]"
           >
             <span
               className={
@@ -91,7 +91,7 @@ export function SiteHeader({ crest }: { crest: React.ReactNode }) {
                   : "Switch to Dark theme"
                 : "Toggle color theme"
             }
-            className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-xl border opx-border opx-surface opx-heading transition-colors hover:border-[#9E7827]"
+            className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-xl border opx-border opx-surface opx-heading transition-colors hover:border-[#8A661D]"
           >
             {mounted && theme === "light" ? (
               <Moon className="h-4 w-4" aria-hidden="true" />
@@ -104,7 +104,7 @@ export function SiteHeader({ crest }: { crest: React.ReactNode }) {
             href={SITE.appUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden min-h-[44px] items-center gap-1.5 rounded-xl border opx-border opx-surface px-3.5 text-sm font-semibold opx-heading transition-colors hover:border-[#9E7827] md:inline-flex"
+            className="hidden min-h-[44px] items-center gap-1.5 rounded-xl border opx-border opx-surface px-3.5 text-sm font-semibold opx-heading transition-colors hover:border-[#8A661D] md:inline-flex"
           >
             <LogIn className="h-4 w-4" aria-hidden="true" />
             <span>Login</span>

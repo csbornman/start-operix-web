@@ -73,7 +73,7 @@ export default function CookiesPage() {
             href={SITE.appUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold underline decoration-[#9E7827] underline-offset-2 opx-heading"
+            className="font-semibold underline decoration-[#8A661D] underline-offset-2 opx-heading"
           >
             {SITE.appUrl}
           </a>{" "}

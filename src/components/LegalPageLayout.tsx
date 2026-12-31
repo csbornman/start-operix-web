@@ -21,7 +21,7 @@ export function LegalPageLayout({
       <div className="mb-8">
         <Link
           href="/"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border opx-border opx-surface px-4 text-sm font-semibold opx-heading transition-colors hover:border-[#9E7827]"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border opx-border opx-surface px-4 text-sm font-semibold opx-heading transition-colors hover:border-[#8A661D]"
         >
           <ArrowLeft className="h-4 w-4 text-[#9E7827] dark:text-[#C8A24A]" aria-hidden="true" />
           <span>Back to Operix Overview</span>
@@ -55,7 +55,7 @@ export function LegalPageLayout({
             Contact:{" "}
             <a
               href={`mailto:${SITE.email}`}
-              className="font-semibold underline decoration-[#9E7827] underline-offset-2 opx-heading"
+              className="font-semibold underline decoration-[#8A661D] underline-offset-2 opx-heading"
             >
               {SITE.email}
             </a>{" "}
@@ -64,7 +64,7 @@ export function LegalPageLayout({
               href={SITE.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold underline decoration-[#9E7827] underline-offset-2 opx-heading"
+              className="font-semibold underline decoration-[#8A661D] underline-offset-2 opx-heading"
             >
               {SITE.phoneDisplay}
             </a>
@@ -82,10 +82,10 @@ export function LegalPageLayout({
                 key={route.href}
                 href={route.href}
                 aria-current={active ? "page" : undefined}
-                className={`inline-flex min-h-[44px] items-center rounded-xl border px-3.5 text-xs font-bold transition-colors ${
+                className={`inline-flex min-h-[44px] items-center rounded-xl border px-3.5 text-xs font-bold transition-all ${
                   active
-                    ? "border-[#9E7827] bg-[#C8A24A] text-[#07090E]"
-                    : "opx-border opx-canvas opx-body hover:border-[#9E7827] hover:text-[color:var(--opx-heading)]"
+                    ? "opx-gold-surface"
+                    : "opx-border opx-canvas opx-body hover:border-[#8A661D] hover:text-[color:var(--opx-heading)]"
                 }`}
               >
                 {route.label}

@@ -18,10 +18,10 @@ export function CurrencySelectorBar() {
         type="button"
         onClick={() => setCurrency("ZAR")}
         aria-pressed={currency === "ZAR"}
-        className={`min-h-[44px] rounded-lg px-4 text-sm font-bold transition-colors ${
+        className={`min-h-[44px] rounded-lg px-4 text-sm font-bold transition-all ${
           currency === "ZAR"
-            ? "bg-[#C8A24A] text-[#07090E] shadow-xs"
-            : "opx-body hover:text-[color:var(--opx-heading)]"
+            ? "opx-gold-surface"
+            : "border border-transparent opx-body hover:text-[color:var(--opx-heading)]"
         }`}
       >
         ZAR (R)
@@ -30,10 +30,10 @@ export function CurrencySelectorBar() {
         type="button"
         onClick={() => setCurrency("USD")}
         aria-pressed={currency === "USD"}
-        className={`min-h-[44px] rounded-lg px-4 text-sm font-bold transition-colors ${
+        className={`min-h-[44px] rounded-lg px-4 text-sm font-bold transition-all ${
           currency === "USD"
-            ? "bg-[#C8A24A] text-[#07090E] shadow-xs"
-            : "opx-body hover:text-[color:var(--opx-heading)]"
+            ? "opx-gold-surface"
+            : "border border-transparent opx-body hover:text-[color:var(--opx-heading)]"
         }`}
       >
         USD ($)
@@ -106,7 +106,7 @@ export function SavingsComparisonPanel() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#9E7827] opx-canvas p-5">
+        <div className="opx-gold-accent-card overflow-hidden rounded-2xl border opx-canvas p-5">
           <div className="flex items-center gap-2.5 text-sm font-bold opx-heading">
             <TrendingDown className="h-5 w-5 text-[#9E7827] dark:text-[#C8A24A]" aria-hidden="true" />
             <span>Illustrative Software Savings</span>

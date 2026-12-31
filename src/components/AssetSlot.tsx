@@ -201,7 +201,7 @@ export function AssetSlot({
 
   return (
     <figure
-      className={`overflow-hidden rounded-2xl border border-[#9E7827]/60 bg-[#07090E] text-[#F8FAFC] shadow-lg ${className ?? ""}`}
+      className={`overflow-hidden rounded-2xl border border-[#8A661D]/70 bg-[#07090E] text-[#F8FAFC] shadow-lg ${className ?? ""}`}
     >
       <div className="flex items-center justify-between border-b border-[#1E293B] bg-[#0F172A] px-4 py-3">
         <div className="flex items-center gap-2">

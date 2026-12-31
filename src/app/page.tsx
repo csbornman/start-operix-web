@@ -31,6 +31,7 @@ import {
   SavingsComparisonPanel,
 } from "@/components/CurrencyDisplays";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { GooglePlayBadge } from "@/components/GooglePlayBadge";
 import {
   LEGAL_ROUTES,
   OPERIX_MODULES,
@@ -125,17 +126,18 @@ export default function HomePage() {
                 estimating from one fast workspace on Web, Android, and iOS.
               </p>
 
-              <div className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
+              <div className="mt-7 flex flex-col items-start gap-3.5 sm:flex-row sm:flex-wrap sm:items-start">
                 <Link
                   href="#pricing"
-                  className="opx-btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-6 text-base"
+                  className="opx-btn-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 text-base sm:w-auto"
                 >
                   <span>Start 14-Day Free Trial</span>
                   <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </Link>
+                <GooglePlayBadge />
                 <Link
                   href="#walkthroughs"
-                  className="opx-btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-6 text-base"
+                  className="opx-btn-secondary inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 text-base sm:w-auto"
                 >
                   <Play
                     className="h-4 w-4 text-[#9E7827] dark:text-[#C8A24A]"
@@ -218,9 +220,9 @@ export default function HomePage() {
             {PLANS.map((plan) => (
               <div
                 key={plan.id}
-                className={`flex flex-col justify-between gap-5 rounded-2xl border p-5 sm:p-6 ${
+                className={`flex flex-col justify-between gap-5 overflow-hidden rounded-2xl border p-5 sm:p-6 ${
                   plan.featured
-                    ? "border-[#9E7827] opx-canvas shadow-md"
+                    ? "opx-gold-accent-card opx-canvas shadow-md"
                     : "opx-border opx-canvas"
                 }`}
               >
@@ -308,16 +310,16 @@ export default function HomePage() {
                 return (
                   <article
                     key={mod.id}
-                    className={`flex gap-4 rounded-2xl border p-5 transition-colors ${
+                    className={`flex gap-4 overflow-hidden rounded-2xl border p-5 transition-colors ${
                       mod.featured
-                        ? "border-[#9E7827] opx-canvas shadow-sm"
-                        : "opx-border opx-canvas hover:border-[#9E7827]/70"
+                        ? "opx-gold-accent-card opx-canvas shadow-sm"
+                        : "opx-border opx-canvas hover:border-[#8A661D]/80"
                     }`}
                   >
                     <div
                       className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
                         mod.featured || isBusinessOnly
-                          ? "border-[#9E7827] bg-[#C8A24A]/15 text-[#7A5A16] dark:text-[#C8A24A]"
+                          ? "opx-gold-surface"
                           : "opx-border opx-surface text-[#7A5A16] dark:text-[#C8A24A]"
                       }`}
                     >
@@ -423,14 +425,14 @@ export default function HomePage() {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-2xl border opx-border opx-surface p-5 transition-colors hover:border-[#9E7827]"
+                className="group flex flex-col justify-between rounded-2xl border opx-border opx-surface p-5 transition-colors hover:border-[#8A661D]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="opx-gold-badge inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold">
                       0{idx + 1} • {item.duration}
                     </span>
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#9E7827] bg-[#C8A24A] text-[#07090E] transition-transform group-hover:scale-105">
+                    <span className="opx-gold-surface inline-flex h-11 w-11 items-center justify-center rounded-full transition-transform group-hover:scale-105 group-hover:brightness-110">
                       <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
                     </span>
                   </div>
@@ -508,7 +510,7 @@ export default function HomePage() {
 
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
             <div className="rounded-2xl border opx-border opx-surface p-6">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#9E7827] bg-[#C8A24A]/15 text-[#7A5A16] dark:text-[#C8A24A]">
+              <div className="opx-gold-surface inline-flex h-11 w-11 items-center justify-center rounded-xl">
                 <Lock className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="mt-4 text-lg font-extrabold opx-heading">
@@ -526,7 +528,7 @@ export default function HomePage() {
             </div>
 
             <div className="rounded-2xl border opx-border opx-surface p-6">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#9E7827] bg-[#C8A24A]/15 text-[#7A5A16] dark:text-[#C8A24A]">
+              <div className="opx-gold-surface inline-flex h-11 w-11 items-center justify-center rounded-xl">
                 <Ban className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="mt-4 text-lg font-extrabold opx-heading">
@@ -544,7 +546,7 @@ export default function HomePage() {
             </div>
 
             <div className="rounded-2xl border opx-border opx-surface p-6">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#9E7827] bg-[#C8A24A]/15 text-[#7A5A16] dark:text-[#C8A24A]">
+              <div className="opx-gold-surface inline-flex h-11 w-11 items-center justify-center rounded-xl">
                 <Scale className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="mt-4 text-lg font-extrabold opx-heading">
@@ -591,7 +593,7 @@ export default function HomePage() {
                   <Link
                     key={route.href}
                     href={route.href}
-                    className="inline-flex min-h-[44px] items-center rounded-xl border opx-border opx-canvas px-3.5 text-xs font-bold opx-heading transition-colors hover:border-[#9E7827]"
+                    className="inline-flex min-h-[44px] items-center rounded-xl border opx-border opx-canvas px-3.5 text-xs font-bold opx-heading transition-colors hover:border-[#8A661D]"
                   >
                     {route.label}
                   </Link>
@@ -622,7 +624,7 @@ export default function HomePage() {
                 href={SITE.appUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold underline decoration-[#9E7827] underline-offset-2 opx-heading"
+                className="font-semibold underline decoration-[#8A661D] underline-offset-2 opx-heading"
               >
                 operix.shongololodigital.com
               </a>
@@ -637,9 +639,9 @@ export default function HomePage() {
             {PLANS.map((plan) => (
               <div
                 key={plan.id}
-                className={`flex flex-col justify-between rounded-2xl border p-6 sm:p-8 ${
+                className={`flex flex-col justify-between overflow-hidden rounded-2xl border p-6 sm:p-8 ${
                   plan.featured
-                    ? "border-2 border-[#9E7827] opx-canvas shadow-lg"
+                    ? "opx-gold-accent-card border-2 opx-canvas shadow-lg"
                     : "opx-border opx-canvas"
                 }`}
               >
@@ -751,6 +753,41 @@ export default function HomePage() {
 
           <div className="mt-10">
             <FaqAccordion />
+          </div>
+        </div>
+      </section>
+
+      {/* Bottom CTA Section */}
+      <section className="border-t opx-border opx-surface">
+        <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+          <div className="opx-gold-accent-card overflow-hidden rounded-2xl border opx-canvas p-7 text-center sm:p-10">
+            <div className="opx-gold-badge inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold tracking-wide uppercase">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>14-Day Free Trial • Instant Web Access</span>
+            </div>
+
+            <h2 className="mt-4 text-2xl font-extrabold tracking-tight opx-heading sm:text-3xl">
+              Run Quotes, CRM, Receipts &amp; Mileage From One Biz OS
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed opx-body sm:text-base">
+              Start your 14-day free trial on Web today with instant workspace
+              activation via Whop — zero lock-in contracts.
+            </p>
+
+            <div className="mt-7 flex flex-col items-center justify-center gap-4 sm:flex-row sm:items-start">
+              <Link
+                href="#pricing"
+                className="opx-btn-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 text-base sm:w-auto"
+              >
+                <span>Start 14-Day Free Trial</span>
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </Link>
+              <GooglePlayBadge align="center" />
+            </div>
+
+            <p className="mt-5 text-xs font-medium opx-body sm:text-sm">
+              {SITE.trustMicrocopy}
+            </p>
           </div>
         </div>
       </section>

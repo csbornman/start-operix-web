@@ -10,9 +10,11 @@
   --opx-border: #E2D9C5;
   --opx-gold: #C8A24A;
   --opx-gold-deep: #9E7827;
+  --opx-gold-border: #8A661D;
   --opx-gold-ink: #07090E;
   --opx-gold-text: #7A5A16;
-  --opx-gold-tint: rgba(200, 162, 74, 0.14);
+  --opx-gold-gradient: linear-gradient(135deg, #9E7827 0%, #C8A24A 48%, #8A661D 100%);
+  --opx-gold-shine: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .dark {
@@ -23,9 +25,11 @@
   --opx-border: #1E293B;
   --opx-gold: #C8A24A;
   --opx-gold-deep: #9E7827;
+  --opx-gold-border: #8A661D;
   --opx-gold-ink: #07090E;
   --opx-gold-text: #C8A24A;
-  --opx-gold-tint: rgba(200, 162, 74, 0.12);
+  --opx-gold-gradient: linear-gradient(135deg, #9E7827 0%, #C8A24A 48%, #8A661D 100%);
+  --opx-gold-shine: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 html {
@@ -49,7 +53,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Focus visibility for keyboard & WCAG AA/AAA accessibility */
 :focus-visible {
-  outline: 2px solid var(--opx-gold-deep);
+  outline: 2px solid var(--opx-gold-border);
   outline-offset: 2px;
 }
 
@@ -79,26 +83,70 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .opx-gold-badge {
-  background-color: var(--opx-gold-tint);
-  border: 1px solid var(--opx-gold-deep);
-  color: var(--opx-gold-text);
+  background: var(--opx-gold-gradient);
+  border: 1px solid var(--opx-gold-border);
+  color: var(--opx-gold-ink);
+  font-weight: 700;
+  box-shadow: var(--opx-gold-shine), 0 1px 3px rgba(7, 9, 14, 0.14);
+  transition: filter 160ms ease, box-shadow 160ms ease;
+}
+
+.opx-gold-badge:hover {
+  filter: brightness(1.07);
+}
+
+.opx-gold-surface {
+  background: var(--opx-gold-gradient);
+  border: 1px solid var(--opx-gold-border);
+  color: var(--opx-gold-ink);
+  font-weight: 700;
+  box-shadow: var(--opx-gold-shine), 0 2px 8px -2px rgba(138, 102, 29, 0.32);
+  transition: filter 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.opx-gold-surface:hover {
+  filter: brightness(1.08);
+}
+
+.opx-gold-surface:active {
+  transform: translateY(1px);
+  filter: brightness(0.98);
+}
+
+.opx-gold-accent-card {
+  position: relative;
+  border-color: var(--opx-gold-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 26px -14px rgba(138, 102, 29, 0.35);
+}
+
+.opx-gold-accent-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--opx-gold-gradient);
+  box-shadow: var(--opx-gold-shine);
+  pointer-events: none;
 }
 
 .opx-btn-primary {
-  background-color: var(--opx-gold);
-  border: 1px solid var(--opx-gold-deep);
+  background: var(--opx-gold-gradient);
+  border: 1px solid var(--opx-gold-border);
   color: var(--opx-gold-ink);
   min-height: 52px;
   font-weight: 700;
-  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  box-shadow: var(--opx-gold-shine), 0 4px 14px -3px rgba(138, 102, 29, 0.36);
+  transition: filter 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
 
 .opx-btn-primary:hover {
-  background-color: #B8913A;
+  filter: brightness(1.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 20px -4px rgba(138, 102, 29, 0.46);
 }
 
 .opx-btn-primary:active {
   transform: translateY(1px);
+  filter: brightness(0.98);
 }
 
 .opx-btn-secondary {
@@ -111,5 +159,5 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .opx-btn-secondary:hover {
-  border-color: var(--opx-gold-deep);
+  border-color: var(--opx-gold-border);
 }

@@ -5,7 +5,7 @@ import { ArrowLeft, ShieldAlert } from "lucide-react";
 export default function NotFound() {
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-center justify-center px-4 py-24 text-center sm:px-6">
-      <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-[#9E7827] bg-[#C8A24A]/15 text-[#7A5A16] dark:text-[#C8A24A]">
+      <div className="opx-gold-surface inline-flex h-14 w-14 items-center justify-center rounded-2xl">
         <ShieldAlert className="h-7 w-7" aria-hidden="true" />
       </div>
       <p className="mt-5 text-xs font-bold tracking-wider text-[#7A5A16] uppercase dark:text-[#C8A24A]">

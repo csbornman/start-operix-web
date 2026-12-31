@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --opx-canvas: #FFFDF9;
+  --opx-surface: #FAF6EE;
+  --opx-heading: #0F172A;
+  --opx-body: #334155;
+  --opx-border: #E2D9C5;
+  --opx-gold: #C8A24A;
+  --opx-gold-deep: #9E7827;
+  --opx-gold-ink: #07090E;
+  --opx-gold-text: #7A5A16;
+  --opx-gold-tint: rgba(200, 162, 74, 0.14);
+}
+
+.dark {
+  --opx-canvas: #07090E;
+  --opx-surface: #0F172A;
+  --opx-heading: #F8FAFC;
+  --opx-body: #CBD5E1;
+  --opx-border: #1E293B;
+  --opx-gold: #C8A24A;
+  --opx-gold-deep: #9E7827;
+  --opx-gold-ink: #07090E;
+  --opx-gold-text: #C8A24A;
+  --opx-gold-tint: rgba(200, 162, 74, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--opx-canvas);
+  color: var(--opx-body);
+}
+
+body {
+  background-color: var(--opx-canvas);
+  color: var(--opx-body);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--opx-heading);
+  letter-spacing: -0.02em;
+}
+
+/* Focus visibility for keyboard & WCAG AA/AAA accessibility */
+:focus-visible {
+  outline: 2px solid var(--opx-gold-deep);
+  outline-offset: 2px;
+}
+
+.dark :focus-visible {
+  outline-color: var(--opx-gold);
+}
+
+/* Reusable semantic utility helpers backed by CSS variables */
+.opx-canvas {
+  background-color: var(--opx-canvas);
+}
+
+.opx-surface {
+  background-color: var(--opx-surface);
+}
+
+.opx-heading {
+  color: var(--opx-heading);
+}
+
+.opx-body {
+  color: var(--opx-body);
+}
+
+.opx-border {
+  border-color: var(--opx-border);
+}
+
+.opx-gold-badge {
+  background-color: var(--opx-gold-tint);
+  border: 1px solid var(--opx-gold-deep);
+  color: var(--opx-gold-text);
+}
+
+.opx-btn-primary {
+  background-color: var(--opx-gold);
+  border: 1px solid var(--opx-gold-deep);
+  color: var(--opx-gold-ink);
+  min-height: 52px;
+  font-weight: 700;
+  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.opx-btn-primary:hover {
+  background-color: #B8913A;
+}
+
+.opx-btn-primary:active {
+  transform: translateY(1px);
+}
+
+.opx-btn-secondary {
+  background-color: var(--opx-surface);
+  border: 1px solid var(--opx-border);
+  color: var(--opx-heading);
+  min-height: 52px;
+  font-weight: 600;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.opx-btn-secondary:hover {
+  border-color: var(--opx-gold-deep);
+}

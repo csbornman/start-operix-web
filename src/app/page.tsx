@@ -14,7 +14,6 @@ import {
   Sparkles,
   Wrench,
 } from "lucide-react";
-import { AssetSlot } from "@/components/AssetSlot";
 import {
   CurrencySelectorBar,
   PlanPriceDisplay,
@@ -22,6 +21,7 @@ import {
 } from "@/components/CurrencyDisplays";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { GooglePlayBadge } from "@/components/GooglePlayBadge";
+import { HeroCommandDashboard } from "@/components/HeroCommandDashboard";
 import { InteractiveAppPreviews } from "@/components/InteractiveAppPreviews";
 import { ModuleDirectory } from "@/components/ModuleDirectory";
 import {
@@ -154,11 +154,7 @@ export default function HomePage() {
             </div>
 
             <div className="min-w-0 lg:col-span-6">
-              <AssetSlot
-                name="hero-operix-ui.webp"
-                priority
-                caption="Operix Command Dashboard — open leads, pending quotes, unbilled time & cleared revenue at operix.shongololodigital.com"
-              />
+              <HeroCommandDashboard />
             </div>
           </div>
         </div>

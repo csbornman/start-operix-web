@@ -1,16 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import React from "react";
-import { ExpandableScreenshot } from "@/components/ExpandableScreenshot";
 
 export type AssetSlotName =
   | "crest-shongololo.png"
   | "hero-operix-ui.webp"
-  | "og-start-operix.png"
-  | "shot-quotes.webp"
-  | "shot-receipts.webp"
-  | "shot-scanner.webp"
-  | "shot-discovery.webp";
+  | "og-start-operix.png";
 
 interface SlotMeta {
   defaultAlt: string;
@@ -29,7 +24,8 @@ const SLOT_METADATA: Record<AssetSlotName, SlotMeta> = {
     aspectClass: "aspect-square",
   },
   "hero-operix-ui.webp": {
-    defaultAlt: "Operix: Quotes, CRM & Biz OS unified mobile and desktop command workspace",
+    defaultAlt:
+      "Operix: Quotes, CRM & Biz OS unified mobile and desktop command workspace",
     label: "Operix Command Dashboard",
     eyebrow: "Live Biz OS Preview Frame",
     metrics: [
@@ -48,46 +44,6 @@ const SLOT_METADATA: Record<AssetSlotName, SlotMeta> = {
       { label: "Trial", value: "14-Day Free Trial" },
     ],
     aspectClass: "aspect-[1200/630]",
-  },
-  "shot-quotes.webp": {
-    defaultAlt: "Operix quoting, CRM pipeline, and invoicing workflow screen",
-    label: "Quotes, CRM & Invoices",
-    eyebrow: "Module Preview",
-    metrics: [
-      { label: "Workflow", value: "Quote → Job → Invoice" },
-      { label: "Channel", value: "Permissioned WhatsApp" },
-    ],
-    aspectClass: "aspect-[16/10]",
-  },
-  "shot-receipts.webp": {
-    defaultAlt: "Operix Snap Receipt expense capture and SARS 2026/27 mileage logbook",
-    label: "Snap Receipt & Mileage Logbook",
-    eyebrow: "Module Preview",
-    metrics: [
-      { label: "Capture", value: "Transient Camera Scan" },
-      { label: "Reference", value: "SARS 2026/27 • Global" },
-    ],
-    aspectClass: "aspect-[16/10]",
-  },
-  "shot-scanner.webp": {
-    defaultAlt: "Operix AI Site Scanner, 5-Layer Materials List, and Workshop BOM",
-    label: "AI Site Scanner & 5-Layer BOM",
-    eyebrow: "Business & Workshop OS",
-    metrics: [
-      { label: "Estimator", value: "5-Layer Materials List" },
-      { label: "Workshop", value: "Dispatch & BOM" },
-    ],
-    aspectClass: "aspect-[16/10]",
-  },
-  "shot-discovery.webp": {
-    defaultAlt: "Operix Google Public Page discovery profile and 60-Style Lookbook & Try-On",
-    label: "Google Discovery & Lookbook",
-    eyebrow: "Growth & Showcase",
-    metrics: [
-      { label: "Discovery", value: "Google Public Page" },
-      { label: "Visuals", value: "60-Style Try-On" },
-    ],
-    aspectClass: "aspect-[16/10]",
   },
 };
 
@@ -122,13 +78,7 @@ function ShieldCrestSvg({ className }: { className?: string }) {
         stroke="#9E7827"
         strokeWidth="1.2"
       />
-      <circle
-        cx="24"
-        cy="23"
-        r="7.5"
-        stroke="#C8A24A"
-        strokeWidth="2.2"
-      />
+      <circle cx="24" cy="23" r="7.5" stroke="#C8A24A" strokeWidth="2.2" />
       <circle cx="24" cy="23" r="2.6" fill="#C8A24A" />
       <path
         d="M24 12.5V15.5M24 30.5V33.5M13.5 23H16.5M31.5 23H34.5"
@@ -147,7 +97,6 @@ export interface AssetSlotProps {
   imgClassName?: string;
   priority?: boolean;
   caption?: string;
-  variant?: "hero" | "module";
 }
 
 export function AssetSlot({
@@ -157,7 +106,6 @@ export function AssetSlot({
   imgClassName,
   priority = false,
   caption,
-  variant,
 }: AssetSlotProps) {
   const meta = SLOT_METADATA[name];
   const resolvedAlt = alt ?? meta.defaultAlt;
@@ -182,20 +130,54 @@ export function AssetSlot({
   }
 
   if (exists) {
-    const resolvedVariant =
-      variant ?? (name === "hero-operix-ui.webp" ? "hero" : "module");
     return (
-      <ExpandableScreenshot
-        src={`/assets/${name}`}
-        alt={resolvedAlt}
-        label={meta.label}
-        eyebrow={meta.eyebrow}
-        caption={caption}
-        priority={priority}
-        variant={resolvedVariant}
-        className={className}
-        imgClassName={imgClassName}
-      />
+      <figure
+        className={`flex min-w-0 flex-col overflow-hidden rounded-2xl border opx-border opx-canvas shadow-sm ${className ?? ""}`}
+      >
+        <div className="flex items-center justify-between gap-2 border-b opx-border opx-surface px-3.5 py-2.5 sm:px-4">
+          <div className="min-w-0">
+            <p className="truncate text-[11px] font-bold tracking-wider text-[#9E7827] uppercase dark:text-[#C8A24A]">
+              {meta.eyebrow}
+            </p>
+            <p className="truncate text-sm font-extrabold opx-heading">
+              {meta.label}
+            </p>
+          </div>
+          <span className="opx-gold-badge shrink-0 rounded-full px-2.5 py-0.5 text-[10px]">
+            Operix Live UI
+          </span>
+        </div>
+
+        <div className="relative bg-[#F4EFE3] p-3.5 sm:p-4 dark:bg-[#0B1120]">
+          <div
+            className="pointer-events-none absolute inset-0 opacity-60 dark:opacity-100"
+            aria-hidden="true"
+            style={{
+              background:
+                "radial-gradient(circle at top right, rgba(200, 162, 74, 0.12), transparent 58%)",
+            }}
+          />
+          <div className="relative mx-auto flex max-w-[330px] items-center justify-center sm:max-w-[356px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`/assets/${name}`}
+              alt={resolvedAlt}
+              decoding="async"
+              loading={priority ? "eager" : "lazy"}
+              className={
+                imgClassName ??
+                "max-h-[470px] w-full rounded-xl border border-[#E2D9C5] object-contain shadow-md sm:max-h-[505px] dark:border-[#1E293B]"
+              }
+            />
+          </div>
+        </div>
+
+        {caption ? (
+          <figcaption className="border-t opx-border opx-surface px-4 py-3 text-xs leading-relaxed opx-body">
+            {caption}
+          </figcaption>
+        ) : null}
+      </figure>
     );
   }
 
@@ -205,9 +187,18 @@ export function AssetSlot({
     >
       <div className="flex items-center justify-between border-b border-[#1E293B] bg-[#0F172A] px-4 py-3">
         <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#9E7827]" aria-hidden="true" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#C8A24A]" aria-hidden="true" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#1E293B]" aria-hidden="true" />
+          <span
+            className="h-2.5 w-2.5 rounded-full bg-[#9E7827]"
+            aria-hidden="true"
+          />
+          <span
+            className="h-2.5 w-2.5 rounded-full bg-[#C8A24A]"
+            aria-hidden="true"
+          />
+          <span
+            className="h-2.5 w-2.5 rounded-full bg-[#1E293B]"
+            aria-hidden="true"
+          />
           <span className="ml-2 text-xs font-semibold tracking-wide text-[#C8A24A] uppercase">
             {meta.eyebrow}
           </span>
@@ -251,7 +242,7 @@ export function AssetSlot({
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1E293B] pt-3 text-[11px] text-[#CBD5E1]">
           <span>operix.shongololodigital.com</span>
           <span className="font-medium text-[#C8A24A]">
-            Ready for Phase-2 Screenshot Drop-In
+            Operix Biz OS Preview
           </span>
         </div>
       </div>

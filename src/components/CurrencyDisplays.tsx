@@ -2,42 +2,32 @@
 
 import React from "react";
 import { Clock, Layers, TrendingDown } from "lucide-react";
-import { PLANS, REPLACED_TOOLS, type PlanDefinition } from "@/lib/site-config";
+import {
+  formatConvertedAmount,
+  formatPlanMonthlyPrice,
+  PLANS,
+  REPLACED_TOOLS,
+  type PlanDefinition,
+} from "@/lib/site-config";
+import { CurrencySelector } from "@/components/CurrencySelector";
 import { usePreferences } from "@/components/PreferencesProvider";
 
-export function CurrencySelectorBar() {
-  const { currency, setCurrency } = usePreferences();
+export function CurrencySelectorBar({
+  align = "right",
+}: {
+  align?: "left" | "center" | "right";
+}) {
+  const alignClasses =
+    align === "center"
+      ? "items-center text-center"
+      : "items-start sm:items-end sm:text-right";
 
   return (
-    <div
-      role="group"
-      aria-label="Select display currency"
-      className="inline-flex items-center rounded-xl border opx-border opx-surface p-1"
-    >
-      <button
-        type="button"
-        onClick={() => setCurrency("ZAR")}
-        aria-pressed={currency === "ZAR"}
-        className={`min-h-[44px] rounded-lg px-4 text-sm font-bold transition-all ${
-          currency === "ZAR"
-            ? "opx-gold-surface"
-            : "border border-transparent opx-body hover:text-[color:var(--opx-heading)]"
-        }`}
-      >
-        ZAR (R)
-      </button>
-      <button
-        type="button"
-        onClick={() => setCurrency("USD")}
-        aria-pressed={currency === "USD"}
-        className={`min-h-[44px] rounded-lg px-4 text-sm font-bold transition-all ${
-          currency === "USD"
-            ? "opx-gold-surface"
-            : "border border-transparent opx-body hover:text-[color:var(--opx-heading)]"
-        }`}
-      >
-        USD ($)
-      </button>
+    <div className={`flex w-full flex-col gap-1.5 sm:w-auto ${alignClasses}`}>
+      <CurrencySelector variant="bar" align={align} />
+      <p className="text-[11px] font-medium opx-body">
+        7 global currencies · Checkout settles via Whop
+      </p>
     </div>
   );
 }
@@ -46,22 +36,30 @@ export function PlanPriceDisplay({ planId }: { planId: PlanDefinition["id"] }) {
   const { currency } = usePreferences();
   const plan = PLANS.find((p) => p.id === planId) ?? PLANS[0];
 
-  const primary =
-    currency === "ZAR" ? plan.priceZarDisplay : plan.priceUsdDisplay;
+  const primary = formatPlanMonthlyPrice(plan.priceZar, currency);
   const secondary =
-    currency === "ZAR" ? plan.priceUsdDisplay : plan.priceZarDisplay;
+    currency === "ZAR"
+      ? `${formatPlanMonthlyPrice(plan.priceZar, "USD")} USD`
+      : `${formatPlanMonthlyPrice(plan.priceZar, "ZAR")} ZAR`;
 
   return (
-    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2">
-      <div className="flex flex-wrap items-baseline gap-x-2">
-        <span className="text-3xl font-extrabold tracking-tight opx-heading sm:text-4xl">
-          {primary}
+    <div className="space-y-1.5">
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2">
+        <div className="flex flex-wrap items-baseline gap-x-2 tabular-nums">
+          <span className="text-3xl font-extrabold tracking-tight opx-heading sm:text-4xl">
+            {primary}
+          </span>
+          <span className="text-sm font-semibold opx-body">({secondary})</span>
+        </div>
+        <span className="opx-gold-badge inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold sm:ml-auto">
+          {plan.trialLabel}
         </span>
-        <span className="text-sm font-semibold opx-body">({secondary})</span>
       </div>
-      <span className="opx-gold-badge inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold sm:ml-auto">
-        {plan.trialLabel}
-      </span>
+      <p className="text-[11px] font-medium opx-body">
+        {currency === "ZAR"
+          ? "Billed securely via Whop after your 14-day free trial."
+          : `Indicative ${currency} display estimate · Checkout settles via Whop.`}
+      </p>
     </div>
   );
 }
@@ -73,34 +71,29 @@ export function SavingsComparisonPanel() {
     (sum, item) => sum + item.estMonthlyZar,
     0
   );
-  const totalUsd = REPLACED_TOOLS.reduce(
-    (sum, item) => sum + item.estMonthlyUsd,
-    0
-  );
 
-  const formatAmount = (zar: number, usd: number) =>
-    currency === "ZAR" ? `~R${zar.toLocaleString("en-ZA")}/mo` : `~$${usd}/mo`;
+  const formatMonthly = (zar: number) =>
+    `~${formatConvertedAmount(zar, currency, { decimals: 0 })}/mo`;
 
-  const soloSavings =
-    currency === "ZAR"
-      ? `~R${(totalZar - 149).toLocaleString("en-ZA")}/mo`
-      : `~$${totalUsd - 9}/mo`;
+  const soloPlanPrice = formatPlanMonthlyPrice(149, currency);
+  const businessPlanPrice = formatPlanMonthlyPrice(399, currency);
 
-  const businessSavings =
-    currency === "ZAR"
-      ? `~R${(totalZar - 399).toLocaleString("en-ZA")}/mo`
-      : `~$${totalUsd - 22}/mo`;
+  const soloSavings = formatMonthly(totalZar - 149);
+  const businessSavings = formatMonthly(totalZar - 399);
 
   return (
     <div className="min-w-0 space-y-6">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <div className="min-w-0 rounded-2xl border opx-border opx-canvas p-5">
           <div className="flex items-center gap-2.5 text-sm font-bold opx-heading">
-            <Layers className="h-5 w-5 shrink-0 text-[#9E7827] dark:text-[#C8A24A]" aria-hidden="true" />
+            <Layers
+              className="h-5 w-5 shrink-0 text-[#9E7827] dark:text-[#C8A24A]"
+              aria-hidden="true"
+            />
             <span>Replaces 4–6 Monthly Apps</span>
           </div>
-          <p className="mt-2 text-2xl font-extrabold opx-heading">
-            {formatAmount(totalZar, totalUsd)}
+          <p className="mt-2 text-2xl font-extrabold tabular-nums opx-heading">
+            {formatMonthly(totalZar)}
           </p>
           <p className="mt-1 text-xs leading-relaxed opx-body">
             Illustrative combined cost of separate quoting, CRM, receipt,
@@ -110,25 +103,30 @@ export function SavingsComparisonPanel() {
 
         <div className="opx-gold-accent-card min-w-0 overflow-hidden rounded-2xl border opx-canvas p-5">
           <div className="flex items-center gap-2.5 text-sm font-bold opx-heading">
-            <TrendingDown className="h-5 w-5 shrink-0 text-[#9E7827] dark:text-[#C8A24A]" aria-hidden="true" />
+            <TrendingDown
+              className="h-5 w-5 shrink-0 text-[#9E7827] dark:text-[#C8A24A]"
+              aria-hidden="true"
+            />
             <span>Illustrative Software Savings</span>
           </div>
-          <p className="mt-2 text-2xl font-extrabold text-[#9E7827] dark:text-[#C8A24A]">
+          <p className="mt-2 text-2xl font-extrabold tabular-nums text-[#9E7827] dark:text-[#C8A24A]">
             Up to {soloSavings} – {businessSavings}
           </p>
           <p className="mt-1 text-xs leading-relaxed opx-body">
-            Compared against Solo ({currency === "ZAR" ? "R149/mo" : "~$9/mo"})
-            or Business &amp; Workshop OS (
-            {currency === "ZAR" ? "R399/mo" : "~$22/mo"}).
+            Compared against Solo ({soloPlanPrice}) or Business &amp; Workshop
+            OS ({businessPlanPrice}).
           </p>
         </div>
 
         <div className="min-w-0 rounded-2xl border opx-border opx-canvas p-5">
           <div className="flex items-center gap-2.5 text-sm font-bold opx-heading">
-            <Clock className="h-5 w-5 shrink-0 text-[#9E7827] dark:text-[#C8A24A]" aria-hidden="true" />
+            <Clock
+              className="h-5 w-5 shrink-0 text-[#9E7827] dark:text-[#C8A24A]"
+              aria-hidden="true"
+            />
             <span>Admin Time Recaptured</span>
           </div>
-          <p className="mt-2 text-2xl font-extrabold opx-heading">
+          <p className="mt-2 text-2xl font-extrabold tabular-nums opx-heading">
             ~5–10 hrs / week
           </p>
           <p className="mt-1 text-xs leading-relaxed opx-body">
@@ -163,9 +161,11 @@ export function SavingsComparisonPanel() {
                   <td className="px-4 py-3.5 font-semibold opx-heading sm:px-5">
                     {row.category}
                   </td>
-                  <td className="px-4 py-3.5 opx-body sm:px-5">{row.typicalStack}</td>
-                  <td className="px-4 py-3.5 font-mono text-xs font-semibold opx-body sm:px-5">
-                    {formatAmount(row.estMonthlyZar, row.estMonthlyUsd)}
+                  <td className="px-4 py-3.5 opx-body sm:px-5">
+                    {row.typicalStack}
+                  </td>
+                  <td className="px-4 py-3.5 font-mono text-xs font-semibold tabular-nums opx-body sm:px-5">
+                    {formatMonthly(row.estMonthlyZar)}
                   </td>
                   <td className="px-4 py-3.5 font-semibold text-[#9E7827] dark:text-[#C8A24A] sm:px-5">
                     {row.operixModule}
@@ -175,16 +175,17 @@ export function SavingsComparisonPanel() {
             </tbody>
             <tfoot>
               <tr className="border-t-2 opx-border opx-surface">
-                <td className="px-4 py-4 font-bold opx-heading sm:px-5" colSpan={2}>
+                <td
+                  className="px-4 py-4 font-bold opx-heading sm:px-5"
+                  colSpan={2}
+                >
                   Fragmented Multi-App Total vs. One Operix Biz OS
                 </td>
-                <td className="px-4 py-4 font-mono text-sm font-extrabold opx-heading sm:px-5">
-                  {formatAmount(totalZar, totalUsd)}
+                <td className="px-4 py-4 font-mono text-sm font-extrabold tabular-nums opx-heading sm:px-5">
+                  {formatMonthly(totalZar)}
                 </td>
-                <td className="px-4 py-4 font-extrabold text-[#9E7827] dark:text-[#C8A24A] sm:px-5">
-                  {currency === "ZAR"
-                    ? "R149/mo Solo • R399/mo Business"
-                    : "~$9/mo Solo • ~$22/mo Business"}
+                <td className="px-4 py-4 font-extrabold tabular-nums text-[#9E7827] dark:text-[#C8A24A] sm:px-5">
+                  {soloPlanPrice} Solo • {businessPlanPrice} Business
                 </td>
               </tr>
             </tfoot>
@@ -194,10 +195,11 @@ export function SavingsComparisonPanel() {
 
       <p className="text-xs leading-relaxed opx-body">
         <strong>Illustrative Estimate Notice:</strong> All monthly software
-        consolidation amounts, currency conversions, and ~5–10 admin hours/week
-        time-recapture figures are illustrative planning examples only. Actual
-        cost savings and time recovered vary by business size, trade workflow,
-        team adoption, and existing subscriptions.
+        consolidation amounts, 7-region currency conversions, and ~5–10 admin
+        hours/week time-recapture figures are illustrative planning examples
+        only. Checkout settles via Whop. Actual cost savings and time recovered
+        vary by business size, trade workflow, team adoption, and existing
+        subscriptions.
       </p>
     </div>
   );

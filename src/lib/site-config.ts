@@ -1,5 +1,122 @@
-export type CurrencyCode = "ZAR" | "USD";
+export type CurrencyCode =
+  | "ZAR"
+  | "USD"
+  | "GBP"
+  | "EUR"
+  | "AUD"
+  | "CAD"
+  | "NZD";
+
 export type ThemeMode = "light" | "dark";
+
+export interface CurrencyRegion {
+  code: CurrencyCode;
+  symbol: string;
+  rateFromZar: number;
+  region: string;
+  label: string;
+}
+
+export const CURRENCY_REGIONS: readonly CurrencyRegion[] = [
+  {
+    code: "ZAR",
+    symbol: "R",
+    rateFromZar: 1,
+    region: "South Africa",
+    label: "ZAR (R)",
+  },
+  {
+    code: "USD",
+    symbol: "$",
+    rateFromZar: 0.055,
+    region: "United States",
+    label: "USD ($)",
+  },
+  {
+    code: "GBP",
+    symbol: "£",
+    rateFromZar: 0.043,
+    region: "United Kingdom",
+    label: "GBP (£)",
+  },
+  {
+    code: "EUR",
+    symbol: "€",
+    rateFromZar: 0.051,
+    region: "Europe",
+    label: "EUR (€)",
+  },
+  {
+    code: "AUD",
+    symbol: "A$",
+    rateFromZar: 0.085,
+    region: "Australia",
+    label: "AUD (A$)",
+  },
+  {
+    code: "CAD",
+    symbol: "C$",
+    rateFromZar: 0.076,
+    region: "Canada",
+    label: "CAD (C$)",
+  },
+  {
+    code: "NZD",
+    symbol: "NZ$",
+    rateFromZar: 0.092,
+    region: "New Zealand",
+    label: "NZD (NZ$)",
+  },
+] as const;
+
+export function isValidCurrencyCode(
+  value: string | null | undefined
+): value is CurrencyCode {
+  if (!value) return false;
+  return CURRENCY_REGIONS.some((region) => region.code === value);
+}
+
+export function getCurrencyRegion(code: CurrencyCode): CurrencyRegion {
+  return (
+    CURRENCY_REGIONS.find((region) => region.code === code) ??
+    CURRENCY_REGIONS[0]
+  );
+}
+
+export function formatConvertedAmount(
+  zarAmount: number,
+  code: CurrencyCode,
+  options?: {
+    decimals?: number;
+    approximatePrefix?: boolean;
+  }
+): string {
+  const region = getCurrencyRegion(code);
+  const converted = zarAmount * region.rateFromZar;
+  const decimals = options?.decimals ?? 0;
+  const prefix = options?.approximatePrefix && code !== "ZAR" ? "~" : "";
+
+  const formattedNumber =
+    decimals > 0
+      ? converted.toLocaleString("en-US", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        })
+      : Math.round(converted).toLocaleString("en-US");
+
+  return `${prefix}${region.symbol}${formattedNumber}`;
+}
+
+export function formatPlanMonthlyPrice(
+  zarAmount: number,
+  code: CurrencyCode
+): string {
+  const amount = formatConvertedAmount(zarAmount, code, {
+    decimals: 0,
+    approximatePrefix: true,
+  });
+  return `${amount}/mo`;
+}
 
 export const STORAGE_KEYS = {
   theme: "opx-theme",
@@ -31,8 +148,6 @@ export interface PlanDefinition {
   subtitle: string;
   badge?: string;
   priceZar: number;
-  priceZarDisplay: string;
-  priceUsdDisplay: string;
   trialLabel: string;
   checkoutUrl: string;
   audience: string;
@@ -44,10 +159,9 @@ export const PLANS: readonly PlanDefinition[] = [
   {
     id: "solo",
     name: "Operix: Quotes, CRM & Biz OS Solo",
-    subtitle: "Built for solo tradespeople, technicians, and independent operators",
+    subtitle:
+      "Built for solo tradespeople, technicians, and independent operators",
     priceZar: 149,
-    priceZarDisplay: "R149/mo",
-    priceUsdDisplay: "~$9/mo",
     trialLabel: "14-day free trial",
     checkoutUrl: "https://whop.com/checkout/plan_RsroB6pXEWZSD",
     audience: "Single-operator command center",
@@ -66,8 +180,6 @@ export const PLANS: readonly PlanDefinition[] = [
     subtitle: "Business & Workshop OS for growing crews, workshops, and salons",
     badge: "Full Workshop & Team OS",
     priceZar: 399,
-    priceZarDisplay: "R399/mo",
-    priceUsdDisplay: "~$22/mo",
     trialLabel: "14-day free trial",
     checkoutUrl: "https://whop.com/checkout/plan_NJSgS75NX8KbF",
     audience: "Multi-user teams, workshops & multi-service operations",
@@ -103,7 +215,7 @@ export interface OperixModuleItem {
   planBadge: ModulePlanTier;
   description: string;
   icon: ModuleIconName;
-  featured?: boolean;
+  bullets: readonly string[];
 }
 
 export const OPERIX_MODULES: readonly OperixModuleItem[] = [
@@ -115,7 +227,12 @@ export const OPERIX_MODULES: readonly OperixModuleItem[] = [
     description:
       "Capture inbound inquiries, track hot/warm/cold stages, follow up in 1 tap on WhatsApp, and discover local B2B/trade leads nearby.",
     icon: "radar",
-    featured: true,
+    bullets: [
+      "Centralized Hot, Warm & Cold lead pipeline with instant inquiry status filters",
+      "1-tap permissioned WhatsApp follow-up templates tied to client job history",
+      "Local B2B & trade Lead Radar surfacing nearby commercial prospects by radius",
+      "Auto-linked client profiles so quotes, jobs, and invoices never require re-typing",
+    ],
   },
   {
     id: "quotes-estimates",
@@ -125,6 +242,12 @@ export const OPERIX_MODULES: readonly OperixModuleItem[] = [
     description:
       "Build itemized, branded 30-day quotations, estimates, and proforma invoices with live margin checks and 1-tap PDF sharing.",
     icon: "file-text",
+    bullets: [
+      "4-layer margin protection separating Materials, Labor, Overhead, and locked profit",
+      "Branded 30-day quotation, estimate, and proforma templates with custom prefixes",
+      "Missing-cost checker that flags underpriced line items before you send",
+      "1-tap PDF export and direct WhatsApp sharing with instant invoice conversion",
+    ],
   },
   {
     id: "invoices-reconciliation",
@@ -134,6 +257,12 @@ export const OPERIX_MODULES: readonly OperixModuleItem[] = [
     description:
       "Convert accepted quotes into VAT or Non-VAT compliant invoices, track deposits & unpaid balances, and reconcile bank statements.",
     icon: "landmark",
+    bullets: [
+      "One-click conversion from approved quotes into numbered VAT or Non-VAT invoices",
+      "Deposit tracking, partial-payment status badges, and overdue balance alerts",
+      "Local bank statement import with wrong-account protection across ledgers",
+      "Live cleared-revenue pulse so you know exactly what has landed in the bank",
+    ],
   },
   {
     id: "snap-receipt-tax",
@@ -143,6 +272,12 @@ export const OPERIX_MODULES: readonly OperixModuleItem[] = [
     description:
       "Snap slips or upload PDFs/WhatsApp receipts into isolated Business & Personal tax ledgers aligned to SARS 2026/27 & global tax schedules.",
     icon: "receipt",
+    bullets: [
+      "Instant camera slip capture plus PDF and WhatsApp receipt upload support",
+      "Strict Business vs. Personal split isolation with 7-group expense taxonomy",
+      "Automated VAT/Tax extraction aligned to SARS 2026/27, HMRC, ATO, IRS & CRA",
+      "Export clean monthly CSV and accountant-ready Tax Pack PDF bundles",
+    ],
   },
   {
     id: "google-discovery",
@@ -152,6 +287,12 @@ export const OPERIX_MODULES: readonly OperixModuleItem[] = [
     description:
       "Publish an SEO-ready business profile with an Anti-Spam Readiness Gate, QR code, and policy-safe Google Review booster.",
     icon: "globe",
+    bullets: [
+      "Mobile-ready public trade profile linked straight to your Operix lead inbox",
+      "100% Anti-Spam Readiness Gate checking NAP, services, and policy compliance",
+      "Printable & shareable QR code for bakkies, job cards, and counter displays",
+      "Policy-safe post-job Google Review request links for happy clients",
+    ],
   },
   {
     id: "fleet-mileage",
@@ -161,6 +302,12 @@ export const OPERIX_MODULES: readonly OperixModuleItem[] = [
     description:
       "Log SARS-compliant business trips and optimize multi-stop site visits to cut fuel waste.",
     icon: "route",
+    bullets: [
+      "Structured opening/closing odometer and business-trip mileage logbook",
+      "SARS 2026/27 (Gazette No. 54228) and international mileage reference exports",
+      "Multi-stop site route ordering to group nearby callouts and save fuel",
+      "Per-vehicle trip tagging linked directly to client jobs and tax packs",
+    ],
   },
   {
     id: "ai-site-scanner",
@@ -170,6 +317,12 @@ export const OPERIX_MODULES: readonly OperixModuleItem[] = [
     description:
       "Snap a site fault or custom build photo to generate technical diagnostics, regional supplier pricing, and a 5-layer Bill of Materials.",
     icon: "scan",
+    bullets: [
+      "Snap site or workshop photos to generate structured trade diagnostic notes",
+      "Auto-assembled 5-layer Bill of Materials ready to push straight into a quote",
+      "30km regional supplier pricing reference checks for faster estimating",
+      "Built-in LOTO & licensed CoC safety reminders for electrical and technical teams",
+    ],
   },
   {
     id: "visual-style-matcher",
@@ -179,6 +332,12 @@ export const OPERIX_MODULES: readonly OperixModuleItem[] = [
     description:
       "Privacy-safe on-device lookbook and virtual try-on for salons, grooming, and client consultations.",
     icon: "palette",
+    bullets: [
+      "60-Style visual lookbook built for salons, barbers, and aesthetic consultations",
+      "Transient privacy-safe on-device preview with zero permanent biometric storage",
+      "Side-by-side client preference comparison before confirming treatment quotes",
+      "Links chosen styles directly to client profiles for effortless repeat visits",
+    ],
   },
   {
     id: "job-cards-dispatch",
@@ -188,6 +347,12 @@ export const OPERIX_MODULES: readonly OperixModuleItem[] = [
     description:
       "Assign jobs, track workshop production stages, log unbilled time, and coordinate multi-user crews.",
     icon: "clipboard",
+    bullets: [
+      "Digital job cards with assigned crew members, checklists, and site photos",
+      "Workshop production stage boards from materials ordered to final sign-off",
+      "Unbilled time tracker that converts logged hours straight into client invoices",
+      "Role-based multi-user team dispatch across field bakkies and workshop bays",
+    ],
   },
   {
     id: "voice-notes-vault",
@@ -197,6 +362,12 @@ export const OPERIX_MODULES: readonly OperixModuleItem[] = [
     description:
       "Dictate site notes on the move and keep archived quotes, invoices, and tax packs organized in one place.",
     icon: "mic",
+    bullets: [
+      "Hands-free voice note dictation right after site inspections or client calls",
+      "Searchable archive vault for historical quotes, signed jobs, and invoices",
+      "Organized monthly & annual tax packs kept ready for accountant handoff",
+      "Fast mobile & desktop sync so field notes appear in the office immediately",
+    ],
   },
 ] as const;
 
@@ -261,7 +432,6 @@ export interface ReplacedToolItem {
   category: string;
   typicalStack: string;
   estMonthlyZar: number;
-  estMonthlyUsd: number;
   operixModule: string;
 }
 
@@ -270,35 +440,30 @@ export const REPLACED_TOOLS: readonly ReplacedToolItem[] = [
     category: "Quoting & Invoicing App",
     typicalStack: "Standalone billing SaaS",
     estMonthlyZar: 320,
-    estMonthlyUsd: 18,
     operixModule: "Quotes & Invoices Engine",
   },
   {
     category: "Field CRM & Job Tracker",
     typicalStack: "Per-seat CRM subscription",
     estMonthlyZar: 450,
-    estMonthlyUsd: 25,
     operixModule: "Unified Client & Dispatch CRM",
   },
   {
     category: "Receipt & Expense Scanner",
     typicalStack: "OCR receipt capture tool",
     estMonthlyZar: 220,
-    estMonthlyUsd: 12,
     operixModule: "Snap Receipt Vault",
   },
   {
     category: "Mileage & Tax Logbook",
     typicalStack: "GPS/logbook app subscription",
     estMonthlyZar: 180,
-    estMonthlyUsd: 10,
     operixModule: "SARS 2026/27 & Global Mileage Logbook",
   },
   {
     category: "Route Planner & AI Estimator",
     typicalStack: "Separate routing + AI add-ons",
     estMonthlyZar: 480,
-    estMonthlyUsd: 27,
     operixModule: "Route Planner + AI Site Scanner",
   },
 ] as const;
@@ -336,15 +501,17 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   },
   {
     id: "switch-plans",
-    question: "Can I start on Solo and upgrade to Business & Workshop OS later?",
+    question:
+      "Can I start on Solo and upgrade to Business & Workshop OS later?",
     answer:
-      "Absolutely. Solo operators can start at R149/mo (~$9/mo) for quoting, CRM, invoices, Snap Receipt, mileage logbook, and Google Public Page, then step up to Business & Workshop OS (R399/mo · ~$22/mo) whenever they add crew dispatch, workshop BOM workflows, AI Site Scanner, Lookbook Try-On, or route planning.",
+      "Absolutely. Solo operators can start at R149/mo (~$8/mo) for quoting, CRM, invoices, Snap Receipt, mileage logbook, and Google Public Page, then step up to Business & Workshop OS (R399/mo · ~$22/mo) whenever they add crew dispatch, workshop BOM workflows, AI Site Scanner, Lookbook Try-On, or route planning.",
   },
   {
     id: "global-currencies",
-    question: "I operate outside South Africa — does Operix support USD and international tax prep?",
+    question:
+      "I operate outside South Africa — does Operix support global currencies and international tax prep?",
     answer:
-      "Yes. You can toggle display pricing between ZAR and USD on this site, and Whop supports international cards. Inside Operix, recordkeeping and mileage reference templates are structured for SARS 2026/27 (Gazette No. 54228) as well as international reference frameworks (HMRC, ATO, IRS, and CRA) — always verify final submissions with a registered tax practitioner or accountant.",
+      "Yes. You can preview pricing across 7 regions (ZAR, USD, GBP, EUR, AUD, CAD, and NZD) right on this site, and checkout settles seamlessly via Whop with international cards. Inside Operix, recordkeeping and mileage reference templates are structured for SARS 2026/27 (Gazette No. 54228) as well as international reference frameworks (HMRC, ATO, IRS, and CRA) — always verify final submissions with a registered tax practitioner or accountant.",
   },
 ] as const;
 

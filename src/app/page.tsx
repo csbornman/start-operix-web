@@ -4,22 +4,12 @@ import {
   ArrowRight,
   Ban,
   CheckCircle2,
-  ClipboardList,
   ExternalLink,
   FileCheck2,
-  FileText,
-  Globe,
-  Landmark,
   Lock,
   MessageCircle,
-  Mic,
-  Palette,
   Play,
-  Radar,
-  Receipt,
-  Route,
   Scale,
-  ScanLine,
   ShieldCheck,
   Sparkles,
   Wrench,
@@ -32,30 +22,14 @@ import {
 } from "@/components/CurrencyDisplays";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { GooglePlayBadge } from "@/components/GooglePlayBadge";
+import { InteractiveAppPreviews } from "@/components/InteractiveAppPreviews";
+import { ModuleDirectory } from "@/components/ModuleDirectory";
 import {
   LEGAL_ROUTES,
-  OPERIX_MODULES,
   PLANS,
   SITE,
   WALKTHROUGHS,
-  type ModuleIconName,
 } from "@/lib/site-config";
-
-const MODULE_ICONS: Record<
-  ModuleIconName,
-  React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>
-> = {
-  radar: Radar,
-  "file-text": FileText,
-  landmark: Landmark,
-  receipt: Receipt,
-  globe: Globe,
-  route: Route,
-  scan: ScanLine,
-  palette: Palette,
-  clipboard: ClipboardList,
-  mic: Mic,
-};
 
 const SOFTWARE_APPLICATION_JSON_LD = {
   "@context": "https://schema.org",
@@ -162,7 +136,7 @@ export default function HomePage() {
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm font-extrabold opx-heading">
-                    ZAR &amp; USD Ready
+                    7 Global Currencies
                   </p>
                   <p className="mt-0.5 text-xs opx-body">
                     Verified Whop trials
@@ -182,7 +156,6 @@ export default function HomePage() {
             <div className="min-w-0 lg:col-span-6">
               <AssetSlot
                 name="hero-operix-ui.webp"
-                variant="hero"
                 priority
                 caption="Operix Command Dashboard — open leads, pending quotes, unbilled time & cleared revenue at operix.shongololodigital.com"
               />
@@ -281,120 +254,11 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* Complete 10-Module Directory */}
-          <div className="mt-14">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="min-w-0">
-                <p className="text-xs font-bold tracking-wider text-[#9E7827] uppercase dark:text-[#C8A24A]">
-                  Complete Functions &amp; Modules Directory
-                </p>
-                <h3 className="mt-1.5 text-xl font-extrabold tracking-tight opx-heading sm:text-2xl">
-                  Everything Inside Operix (10 Integrated Modules)
-                </h3>
-              </div>
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="inline-flex items-center rounded-full border border-[#CBD5E1] bg-[#FAF6EE] px-3 py-1 font-bold text-[#0F172A] dark:border-[#334155] dark:bg-[#0F172A] dark:text-[#F8FAFC]">
-                  Solo &amp; Business (7)
-                </span>
-                <span className="opx-gold-badge inline-flex items-center rounded-full px-3 py-1 font-bold">
-                  Business &amp; Workshop OS (3)
-                </span>
-              </div>
-            </div>
+          {/* Complete Interactive 10-Module Directory */}
+          <ModuleDirectory />
 
-            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-              {OPERIX_MODULES.map((mod) => {
-                const Icon = MODULE_ICONS[mod.icon];
-                const isBusinessOnly =
-                  mod.planBadge === "Business & Workshop OS";
-                return (
-                  <article
-                    key={mod.id}
-                    className={`flex min-w-0 gap-3.5 overflow-hidden rounded-2xl border p-4 transition-colors sm:gap-4 sm:p-5 ${
-                      mod.featured
-                        ? "opx-gold-accent-card opx-canvas shadow-sm"
-                        : "opx-border opx-canvas hover:border-[#9E7827]/80"
-                    }`}
-                  >
-                    <div
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
-                        mod.featured || isBusinessOnly
-                          ? "opx-gold-surface"
-                          : "opx-border opx-surface text-[#9E7827] dark:text-[#C8A24A]"
-                      }`}
-                    >
-                      <Icon className="h-5 w-5" aria-hidden={true} />
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-bold tracking-wider text-[#9E7827] dark:text-[#C8A24A]">
-                          MODULE {mod.number}
-                          {mod.featured ? " • CORE PIPELINE" : ""}
-                        </span>
-                        <span
-                          className={
-                            isBusinessOnly
-                              ? "opx-gold-badge inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold"
-                              : "inline-flex items-center rounded-full border border-[#CBD5E1] bg-[#FAF6EE] px-2.5 py-0.5 text-[11px] font-bold text-[#0F172A] dark:border-[#334155] dark:bg-[#0F172A] dark:text-[#F8FAFC]"
-                          }
-                        >
-                          {mod.planBadge}
-                        </span>
-                      </div>
-
-                      <h4 className="mt-1.5 text-base font-extrabold leading-snug opx-heading">
-                        {mod.title}
-                      </h4>
-                      <p className="mt-1.5 text-sm leading-relaxed opx-body">
-                        {mod.description}
-                      </p>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Expanded Click-to-Zoom App Screenshots */}
-          <div className="mt-14">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold tracking-wider text-[#9E7827] uppercase dark:text-[#C8A24A]">
-                Real Operix Interface
-              </p>
-              <h3 className="mt-1.5 text-xl font-extrabold tracking-tight opx-heading sm:text-2xl">
-                Inspect Live App Screens — Click Any View to Expand
-              </h3>
-              <p className="mt-1.5 text-sm opx-body">
-                Every screen below is captured directly from Operix with zero
-                mocked placeholders. Tap any preview to inspect details full
-                size.
-              </p>
-            </div>
-
-            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-              <AssetSlot
-                name="shot-quotes.webp"
-                variant="module"
-                caption="Branded 30-day quotes, estimates, proforma & instant invoice conversion"
-              />
-              <AssetSlot
-                name="shot-receipts.webp"
-                variant="module"
-                caption="Finance & Tax workspace with Snap Business Receipt, CSV/PDF tax packs & SARS 2026/27 engine"
-              />
-              <AssetSlot
-                name="shot-scanner.webp"
-                variant="module"
-                caption="AI Site Scanner with Trade Diagnostic, Visual Style Matcher & 30km regional supplier radar"
-              />
-              <AssetSlot
-                name="shot-discovery.webp"
-                variant="module"
-                caption="Google & Public Page discovery with 100% Anti-Spam Readiness Gate, QR code & review booster"
-              />
-            </div>
-          </div>
+          {/* App-Identical Coded Interactive UI Previews */}
+          <InteractiveAppPreviews />
         </div>
       </section>
 
@@ -631,7 +495,7 @@ export default function HomePage() {
               .
             </p>
             <div className="mt-6 flex justify-center">
-              <CurrencySelectorBar />
+              <CurrencySelectorBar align="center" />
             </div>
           </div>
 

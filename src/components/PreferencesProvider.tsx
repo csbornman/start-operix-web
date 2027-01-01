@@ -9,6 +9,7 @@ import React, {
   useState,
 } from "react";
 import {
+  isValidCurrencyCode,
   STORAGE_KEYS,
   type CurrencyCode,
   type ThemeMode,
@@ -20,7 +21,6 @@ interface PreferencesContextValue {
   mounted: boolean;
   toggleTheme: () => void;
   setTheme: (next: ThemeMode) => void;
-  toggleCurrency: () => void;
   setCurrency: (next: CurrencyCode) => void;
 }
 
@@ -51,7 +51,7 @@ export function PreferencesProvider({
       setThemeState(initialTheme);
 
       const savedCurrency = window.localStorage.getItem(STORAGE_KEYS.currency);
-      if (savedCurrency === "ZAR" || savedCurrency === "USD") {
+      if (isValidCurrencyCode(savedCurrency)) {
         setCurrencyState(savedCurrency);
       }
     } catch {
@@ -85,10 +85,6 @@ export function PreferencesProvider({
     }
   }, []);
 
-  const toggleCurrency = useCallback(() => {
-    setCurrency(currency === "ZAR" ? "USD" : "ZAR");
-  }, [currency, setCurrency]);
-
   const value = useMemo(
     () => ({
       theme,
@@ -96,10 +92,9 @@ export function PreferencesProvider({
       mounted,
       toggleTheme,
       setTheme,
-      toggleCurrency,
       setCurrency,
     }),
-    [theme, currency, mounted, toggleTheme, setTheme, toggleCurrency, setCurrency]
+    [theme, currency, mounted, toggleTheme, setTheme, setCurrency]
   );
 
   return (

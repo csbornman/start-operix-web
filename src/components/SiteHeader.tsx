@@ -4,11 +4,11 @@ import Link from "next/link";
 import React, { useState } from "react";
 import { ArrowRight, LogIn, Menu, Moon, Sun, X } from "lucide-react";
 import { NAV_LINKS, SITE } from "@/lib/site-config";
+import { CurrencySelector } from "@/components/CurrencySelector";
 import { usePreferences } from "@/components/PreferencesProvider";
 
 export function SiteHeader({ crest }: { crest: React.ReactNode }) {
-  const { theme, currency, mounted, toggleTheme, toggleCurrency } =
-    usePreferences();
+  const { theme, mounted, toggleTheme } = usePreferences();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -46,33 +46,7 @@ export function SiteHeader({ crest }: { crest: React.ReactNode }) {
         </nav>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <button
-            type="button"
-            onClick={toggleCurrency}
-            aria-label={`Switch display currency. Current currency: ${currency}`}
-            title="Toggle ZAR / USD display currency"
-            className="inline-flex min-h-[44px] min-w-[60px] items-center justify-center rounded-xl border opx-border opx-surface px-2 text-[11px] font-bold tracking-wide opx-heading transition-colors hover:border-[#9E7827] sm:min-w-[68px] sm:px-3 sm:text-xs"
-          >
-            <span
-              className={
-                currency === "ZAR"
-                  ? "text-[#9E7827] dark:text-[#C8A24A]"
-                  : "opacity-55"
-              }
-            >
-              ZAR
-            </span>
-            <span className="mx-1 opacity-40">/</span>
-            <span
-              className={
-                currency === "USD"
-                  ? "text-[#9E7827] dark:text-[#C8A24A]"
-                  : "opacity-55"
-              }
-            >
-              USD
-            </span>
-          </button>
+          <CurrencySelector variant="header" />
 
           <button
             type="button"
@@ -91,7 +65,7 @@ export function SiteHeader({ crest }: { crest: React.ReactNode }) {
                   : "Switch to Dark theme"
                 : "Toggle color theme"
             }
-            className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl border opx-border opx-surface opx-heading transition-colors hover:border-[#9E7827]"
+            className="inline-flex h-[44px] w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-xl border opx-border opx-surface opx-heading transition-colors hover:border-[#9E7827]"
           >
             {mounted && theme === "light" ? (
               <Moon className="h-4 w-4" aria-hidden="true" />
@@ -124,7 +98,7 @@ export function SiteHeader({ crest }: { crest: React.ReactNode }) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl border opx-border opx-surface opx-heading lg:hidden"
+            className="inline-flex h-[44px] w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-xl border opx-border opx-surface opx-heading lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />

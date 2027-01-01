@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "Privacy Policy (POPIA & GDPR)",
   description:
-    "How Nuera Wealth Code (Pty) Ltd trading as Shongololo Digital protects personal and business data across start-operix.shongololodigital.com and Operix: Quotes, CRM & Biz OS.",
+    "How Nuera Wealth Code (Pty) Ltd t/a Shongololo Digital protects personal and business data across start-operix.shongololodigital.com and Operix: Quotes, CRM & Biz OS.",
   alternates: {
     canonical: "/privacy",
   },
@@ -30,7 +30,7 @@ export default function PrivacyPage() {
             href={SITE.appUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold underline decoration-[#8A661D] underline-offset-2 opx-heading"
+            className="font-semibold underline decoration-[#9E7827] underline-offset-2 opx-heading"
           >
             {SITE.appUrl}
           </a>
@@ -113,7 +113,7 @@ export default function PrivacyPage() {
             Email:{" "}
             <a
               href={`mailto:${SITE.email}`}
-              className="font-semibold underline decoration-[#8A661D] underline-offset-2 opx-heading"
+              className="font-semibold underline decoration-[#9E7827] underline-offset-2 opx-heading"
             >
               {SITE.email}
             </a>
@@ -124,7 +124,7 @@ export default function PrivacyPage() {
               href={SITE.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold underline decoration-[#8A661D] underline-offset-2 opx-heading"
+              className="font-semibold underline decoration-[#9E7827] underline-offset-2 opx-heading"
             >
               {SITE.phoneDisplay}
             </a>

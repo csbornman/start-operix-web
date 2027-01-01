@@ -4,9 +4,9 @@ import { LegalPageLayout } from "@/components/LegalPageLayout";
 import { SITE, STORAGE_KEYS } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Cookie & Local Storage Policy",
+  title: "Cookie & Acceptable Use Policy (AUP)",
   description:
-    "Zero third-party tracking scripts, zero ad pixels, and transparent first-party browser storage preferences on start-operix.shongololodigital.com.",
+    "Zero third-party tracking scripts, zero ad pixels, transparent first-party browser storage preferences, and Zero-Spam Acceptable Use Policy for Operix: Quotes, CRM & Biz OS.",
   alternates: {
     canonical: "/cookies",
   },
@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 export default function CookiesPage() {
   return (
     <LegalPageLayout
-      title="Cookie & Local Storage Policy"
-      subtitle="Strict zero-tracking architecture: no ad pixels, no third-party analytics cookies, and only two functional first-party UI preference keys."
+      title="Cookie & Acceptable Use Policy (AUP)"
+      subtitle="Strict zero-tracking architecture (no ad pixels or third-party analytics cookies), two functional first-party UI preference keys, and our Zero-Spam Acceptable Use Policy."
       currentPath="/cookies"
     >
       <section>
@@ -73,7 +73,7 @@ export default function CookiesPage() {
             href={SITE.appUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold underline decoration-[#8A661D] underline-offset-2 opx-heading"
+            className="font-semibold underline decoration-[#9E7827] underline-offset-2 opx-heading"
           >
             {SITE.appUrl}
           </a>{" "}
@@ -91,6 +91,41 @@ export default function CookiesPage() {
           site uses no tracking cookies, clearing storage simply resets your
           theme and currency toggles to their defaults.
         </p>
+      </section>
+
+      <section>
+        <h2>5. Acceptable Use Policy (AUP) &amp; Zero-Spam Standard</h2>
+        <p>
+          All visitors and subscribers of <strong>{SITE.productName}</strong>{" "}
+          operated by <strong>{SITE.legalEntity}</strong> must comply with this
+          Acceptable Use Policy:
+        </p>
+        <ul>
+          <li>
+            <strong>Zero-Spam Messaging:</strong> WhatsApp, email, and client
+            alert features may only be used for permissioned transactional
+            communications (quotes, invoices, job updates, and booking
+            confirmations) with clients who engaged your business. Unsolicited
+            bulk blasts and cold spam are strictly prohibited.
+          </li>
+          <li>
+            <strong>Anti-Scraping &amp; Lawful Use:</strong> Automated
+            scraping, harvesting of third-party contact lists, credential
+            sharing, unauthorized reselling, or security probing are prohibited
+            and may result in immediate account suspension.
+          </li>
+          <li>
+            <strong>Reporting Violations:</strong> Report suspected abuse or
+            policy violations to{" "}
+            <a
+              href={`mailto:${SITE.email}`}
+              className="font-semibold underline decoration-[#9E7827] underline-offset-2 opx-heading"
+            >
+              {SITE.email}
+            </a>
+            .
+          </li>
+        </ul>
       </section>
     </LegalPageLayout>
   );

@@ -4,9 +4,9 @@ import { LegalPageLayout } from "@/components/LegalPageLayout";
 import { SITE } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Tax, Recordkeeping, AI & Trade Safety Disclaimer",
+  title: "Tax, Engineering & Trade Safety Disclaimer",
   description:
-    "Statutory tax recordkeeping disclaimer (SARS 2026/27 Gazette No. 54228, HMRC, ATO, IRS, CRA), AI estimator limits, and LOTO / CoC trade safety obligations.",
+    "Statutory tax recordkeeping disclaimer (SARS 2026/27 Gazette No. 54228, HMRC, ATO, IRS, CRA), engineering & AI estimator limits, and LOTO / CoC trade safety obligations for Operix: Quotes, CRM & Biz OS.",
   alternates: {
     canonical: "/disclaimer",
   },
@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 export default function DisclaimerPage() {
   return (
     <LegalPageLayout
-      title="Tax, Recordkeeping, AI & Trade Safety Disclaimer"
-      subtitle="Important statutory disclosures regarding SARS 2026/27 & international reference schedules, AI Site Scanner estimates, illustrative ROI, and field safety."
+      title="Tax, Engineering & Trade Safety Disclaimer"
+      subtitle="Important statutory disclosures regarding SARS 2026/27 & international reference schedules, AI Site Scanner & engineering BOM estimates, illustrative ROI, and field safety."
       currentPath="/disclaimer"
     >
       <section>
@@ -45,15 +45,19 @@ export default function DisclaimerPage() {
       </section>
 
       <section>
-        <h2>2. AI Site Scanner, 5-Layer Materials List &amp; BOM Estimates</h2>
+        <h2>2. Engineering, AI Site Scanner &amp; 5-Layer BOM Estimates</h2>
         <p>
           AI-assisted outputs (including the AI Site Scanner, 5-Layer Materials
-          List, and Workshop Bill of Materials templates) are decision-support
-          aids designed to speed up field quoting. Automated computer vision and
-          AI estimates can miss concealed wiring, structural defects, local code
-          requirements, or live supplier price movements. A qualified human
-          operator must verify every measurement, quantity, specification, and
-          quoted price before issuing a binding quote or procuring materials.
+          List, and Workshop Bill of Materials templates) are operational
+          decision-support aids designed to speed up field quoting and do{" "}
+          <strong>not</strong> constitute professional engineering design,
+          structural certification, load calculation, or electrical sign-off.
+          Automated computer vision and AI estimates can miss concealed wiring,
+          structural defects, local building/electrical codes, or live supplier
+          price movements. A qualified human operator or registered engineer
+          must verify every measurement, specification, safety margin, quantity,
+          and quoted price before issuing a binding quote or procuring
+          materials.
         </p>
       </section>
 

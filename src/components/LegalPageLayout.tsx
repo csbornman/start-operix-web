@@ -21,31 +21,31 @@ export function LegalPageLayout({
       <div className="mb-8">
         <Link
           href="/"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border opx-border opx-surface px-4 text-sm font-semibold opx-heading transition-colors hover:border-[#8A661D]"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border opx-border opx-surface px-4 text-sm font-semibold opx-heading transition-colors hover:border-[#9E7827]"
         >
           <ArrowLeft className="h-4 w-4 text-[#9E7827] dark:text-[#C8A24A]" aria-hidden="true" />
           <span>Back to Operix Overview</span>
         </Link>
       </div>
 
-      <header className="rounded-2xl border opx-border opx-surface p-6 sm:p-8">
+      <header className="min-w-0 rounded-2xl border opx-border opx-surface p-5 sm:p-8">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="opx-gold-badge inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold">
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Legal &amp; Regulatory Governance</span>
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border opx-border opx-canvas px-3 py-1 text-xs font-semibold opx-body">
-            <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+            <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Effective Date: {SITE.effectiveDate}</span>
           </span>
         </div>
 
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight opx-heading sm:text-4xl">
+        <h1 className="mt-4 text-2xl font-extrabold tracking-tight opx-heading sm:text-4xl">
           {title}
         </h1>
         <p className="mt-3 text-base leading-relaxed opx-body">{subtitle}</p>
 
-        <div className="mt-6 rounded-xl border opx-border opx-canvas p-4 text-xs leading-relaxed opx-body sm:text-sm">
+        <div className="mt-6 break-words rounded-xl border opx-border opx-canvas p-4 text-xs leading-relaxed opx-body sm:text-sm">
           <p className="font-bold opx-heading">{SITE.legalEntity}</p>
           <p className="mt-1">
             Product: {SITE.productName} ({SITE.canonicalUrl})
@@ -55,7 +55,7 @@ export function LegalPageLayout({
             Contact:{" "}
             <a
               href={`mailto:${SITE.email}`}
-              className="font-semibold underline decoration-[#8A661D] underline-offset-2 opx-heading"
+              className="break-all font-semibold underline decoration-[#9E7827] underline-offset-2 opx-heading sm:break-normal"
             >
               {SITE.email}
             </a>{" "}
@@ -64,7 +64,7 @@ export function LegalPageLayout({
               href={SITE.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold underline decoration-[#8A661D] underline-offset-2 opx-heading"
+              className="font-semibold underline decoration-[#9E7827] underline-offset-2 opx-heading"
             >
               {SITE.phoneDisplay}
             </a>
@@ -85,7 +85,7 @@ export function LegalPageLayout({
                 className={`inline-flex min-h-[44px] items-center rounded-xl border px-3.5 text-xs font-bold transition-all ${
                   active
                     ? "opx-gold-surface"
-                    : "opx-border opx-canvas opx-body hover:border-[#8A661D] hover:text-[color:var(--opx-heading)]"
+                    : "opx-border opx-canvas opx-body hover:border-[#9E7827] hover:text-[color:var(--opx-heading)]"
                 }`}
               >
                 {route.label}
@@ -95,7 +95,7 @@ export function LegalPageLayout({
         </nav>
       </header>
 
-      <article className="mt-10 space-y-8 text-sm leading-relaxed opx-body sm:text-base [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-[color:var(--opx-heading)] [&_li]:ml-5 [&_li]:list-disc [&_section]:rounded-2xl [&_section]:border [&_section]:border-[color:var(--opx-border)] [&_section]:bg-[color:var(--opx-surface)] [&_section]:p-6 [&_section]:sm:p-7 [&_strong]:text-[color:var(--opx-heading)] [&_ul]:mt-2.5 [&_ul]:space-y-1.5">
+      <article className="mt-10 min-w-0 space-y-8 break-words text-sm leading-relaxed opx-body sm:text-base [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-[color:var(--opx-heading)] [&_li]:ml-5 [&_li]:list-disc [&_section]:rounded-2xl [&_section]:border [&_section]:border-[color:var(--opx-border)] [&_section]:bg-[color:var(--opx-surface)] [&_section]:p-5 [&_section]:sm:p-7 [&_strong]:text-[color:var(--opx-heading)] [&_ul]:mt-2.5 [&_ul]:space-y-1.5">
         {children}
       </article>
     </div>

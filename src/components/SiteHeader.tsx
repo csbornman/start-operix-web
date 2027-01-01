@@ -13,18 +13,18 @@ export function SiteHeader({ crest }: { crest: React.ReactNode }) {
 
   return (
     <header className="sticky top-0 z-50 border-b opx-border opx-canvas/95 backdrop-blur-md supports-[backdrop-filter]:bg-[color:var(--opx-canvas)]/90">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3 lg:px-8">
         <Link
           href="/"
-          className="flex min-h-[44px] items-center gap-3 rounded-xl pr-2 transition-opacity hover:opacity-90"
+          className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2 rounded-xl pr-1 transition-opacity hover:opacity-90 sm:flex-initial sm:gap-3 sm:pr-2"
           aria-label="Operix: Quotes, CRM & Biz OS Home"
         >
           {crest}
-          <div className="leading-tight">
-            <span className="block text-base font-extrabold tracking-tight opx-heading sm:text-lg">
+          <div className="min-w-0 leading-tight">
+            <span className="block truncate text-base font-extrabold tracking-tight opx-heading sm:text-lg">
               Operix
             </span>
-            <span className="block text-[11px] font-medium opx-body">
+            <span className="block truncate text-[10px] font-medium opx-body sm:text-[11px]">
               Quotes, CRM &amp; Biz OS
             </span>
           </div>
@@ -45,18 +45,18 @@ export function SiteHeader({ crest }: { crest: React.ReactNode }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={toggleCurrency}
             aria-label={`Switch display currency. Current currency: ${currency}`}
             title="Toggle ZAR / USD display currency"
-            className="inline-flex min-h-[44px] min-w-[68px] items-center justify-center rounded-xl border opx-border opx-surface px-3 text-xs font-bold tracking-wide opx-heading transition-colors hover:border-[#8A661D]"
+            className="inline-flex min-h-[44px] min-w-[60px] items-center justify-center rounded-xl border opx-border opx-surface px-2 text-[11px] font-bold tracking-wide opx-heading transition-colors hover:border-[#9E7827] sm:min-w-[68px] sm:px-3 sm:text-xs"
           >
             <span
               className={
                 currency === "ZAR"
-                  ? "text-[#7A5A16] dark:text-[#C8A24A]"
+                  ? "text-[#9E7827] dark:text-[#C8A24A]"
                   : "opacity-55"
               }
             >
@@ -66,7 +66,7 @@ export function SiteHeader({ crest }: { crest: React.ReactNode }) {
             <span
               className={
                 currency === "USD"
-                  ? "text-[#7A5A16] dark:text-[#C8A24A]"
+                  ? "text-[#9E7827] dark:text-[#C8A24A]"
                   : "opacity-55"
               }
             >
@@ -91,7 +91,7 @@ export function SiteHeader({ crest }: { crest: React.ReactNode }) {
                   : "Switch to Dark theme"
                 : "Toggle color theme"
             }
-            className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-xl border opx-border opx-surface opx-heading transition-colors hover:border-[#8A661D]"
+            className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl border opx-border opx-surface opx-heading transition-colors hover:border-[#9E7827]"
           >
             {mounted && theme === "light" ? (
               <Moon className="h-4 w-4" aria-hidden="true" />
@@ -104,7 +104,7 @@ export function SiteHeader({ crest }: { crest: React.ReactNode }) {
             href={SITE.appUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden min-h-[44px] items-center gap-1.5 rounded-xl border opx-border opx-surface px-3.5 text-sm font-semibold opx-heading transition-colors hover:border-[#8A661D] md:inline-flex"
+            className="hidden min-h-[44px] items-center gap-1.5 rounded-xl border opx-border opx-surface px-3.5 text-sm font-semibold opx-heading transition-colors hover:border-[#9E7827] md:inline-flex"
           >
             <LogIn className="h-4 w-4" aria-hidden="true" />
             <span>Login</span>
@@ -124,7 +124,7 @@ export function SiteHeader({ crest }: { crest: React.ReactNode }) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-xl border opx-border opx-surface opx-heading lg:hidden"
+            className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl border opx-border opx-surface opx-heading lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />

@@ -10,10 +10,14 @@ export const SITE = {
   canonicalUrl: "https://start-operix.shongololodigital.com",
   appUrl: "https://operix.shongololodigital.com",
   agencyUrl: "https://shongololodigital.com",
+  playStoreUrl:
+    "https://play.google.com/store/apps/details?id=com.shongololodigital.operix&pcampaignid=web_share",
+  leadFormUrl:
+    "https://operix.shongololodigital.com/?lead_form=1&tenant=shongololo-digital&company=Shongololo%20Digital&prefix=SHD",
   productName: "Operix: Quotes, CRM & Biz OS",
-  legalEntity: "Nuera Wealth Code (Pty) Ltd trading as Shongololo Digital",
-  location: "Annlin, Pretoria, Gauteng, South Africa",
-  email: "christian.bornman@gmail.com",
+  legalEntity: "Nuera Wealth Code (Pty) Ltd t/a Shongololo Digital",
+  location: "Pretoria, Gauteng, South Africa",
+  email: "support@shongololodigital.com",
   phoneDisplay: "+27 63 508 2076",
   whatsappUrl: "https://wa.me/27635082076",
   effectiveDate: "December 31, 2026",
@@ -355,7 +359,7 @@ export const NAV_LINKS = [
 export const LEGAL_ROUTES = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Service", href: "/terms" },
-  { label: "Tax & Safety Disclaimer", href: "/disclaimer" },
-  { label: "Refunds & Cancellations", href: "/refunds" },
-  { label: "Cookie Policy", href: "/cookies" },
+  { label: "Refund Policy", href: "/refunds" },
+  { label: "Tax & Engineering Disclaimer", href: "/disclaimer" },
+  { label: "Cookie & AUP Policy", href: "/cookies" },
 ] as const;

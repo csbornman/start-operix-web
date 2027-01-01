@@ -4,9 +4,9 @@ import { LegalPageLayout } from "@/components/LegalPageLayout";
 import { SITE } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Refunds, Free Trial & Cancellation Policy",
+  title: "Refund Policy, Free Trial & Cancellations",
   description:
-    "Clear 14-day free trial terms, self-service cancellation in Whop, renewal rules, and billing support for Operix: Quotes, CRM & Biz OS.",
+    "Clear 14-day free trial terms, self-service cancellation in Whop, renewal rules, and billing support for Operix: Quotes, CRM & Biz OS by Nuera Wealth Code (Pty) Ltd t/a Shongololo Digital.",
   alternates: {
     canonical: "/refunds",
   },
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function RefundsPage() {
   return (
     <LegalPageLayout
-      title="Refunds, Free Trial & Cancellation Policy"
+      title="Refund Policy, Free Trial & Cancellations"
       subtitle="Transparent 14-day free trial terms, anytime self-service cancellation inside Whop, and direct human billing support."
       currentPath="/refunds"
     >
@@ -86,7 +86,7 @@ export default function RefundsPage() {
             Email:{" "}
             <a
               href={`mailto:${SITE.email}`}
-              className="font-semibold underline decoration-[#8A661D] underline-offset-2 opx-heading"
+              className="font-semibold underline decoration-[#9E7827] underline-offset-2 opx-heading"
             >
               {SITE.email}
             </a>
@@ -97,7 +97,7 @@ export default function RefundsPage() {
               href={SITE.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold underline decoration-[#8A661D] underline-offset-2 opx-heading"
+              className="font-semibold underline decoration-[#9E7827] underline-offset-2 opx-heading"
             >
               {SITE.phoneDisplay}
             </a>

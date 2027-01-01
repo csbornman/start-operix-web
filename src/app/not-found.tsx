@@ -8,7 +8,7 @@ export default function NotFound() {
       <div className="opx-gold-surface inline-flex h-14 w-14 items-center justify-center rounded-2xl">
         <ShieldAlert className="h-7 w-7" aria-hidden="true" />
       </div>
-      <p className="mt-5 text-xs font-bold tracking-wider text-[#7A5A16] uppercase dark:text-[#C8A24A]">
+      <p className="mt-5 text-xs font-bold tracking-wider text-[#9E7827] uppercase dark:text-[#C8A24A]">
         Error 404
       </p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight opx-heading sm:text-4xl">

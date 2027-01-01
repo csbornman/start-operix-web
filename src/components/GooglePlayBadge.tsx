@@ -1,11 +1,5 @@
-"use client";
-
-import React, { useEffect, useId, useRef, useState } from "react";
-import { CheckCircle2, X } from "lucide-react";
-
-const PLAY_TOAST_EVENT = "opx-play-toast";
-const DEFAULT_TOAST_MESSAGE =
-  "Android app launching soon — start on Web today";
+import React, { useId } from "react";
+import { SITE } from "@/lib/site-config";
 
 function GooglePlayPrismIcon({ className }: { className?: string }) {
   const clipId = useId();
@@ -43,38 +37,35 @@ function GooglePlayPrismIcon({ className }: { className?: string }) {
 export interface GooglePlayBadgeProps {
   className?: string;
   align?: "start" | "center";
+  fullWidthMobile?: boolean;
 }
 
 export function GooglePlayBadge({
   className,
   align = "start",
+  fullWidthMobile = false,
 }: GooglePlayBadgeProps) {
-  const handleClick = () => {
-    const pricingEl = document.getElementById("pricing");
-    if (pricingEl) {
-      pricingEl.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else {
-      window.location.href = "/#pricing";
-    }
-
-    window.dispatchEvent(
-      new CustomEvent(PLAY_TOAST_EVENT, {
-        detail: { message: DEFAULT_TOAST_MESSAGE },
-      })
-    );
-  };
+  const alignClass =
+    align === "center"
+      ? "items-center"
+      : fullWidthMobile
+        ? "items-center sm:items-start"
+        : "items-start";
 
   return (
     <div
-      className={`inline-flex flex-col ${
-        align === "center" ? "items-center" : "items-start"
-      } ${className ?? ""}`}
+      className={`${
+        fullWidthMobile ? "flex w-full sm:w-auto" : "inline-flex max-w-full"
+      } flex-col ${alignClass} ${className ?? ""}`}
     >
-      <button
-        type="button"
-        onClick={handleClick}
-        aria-label="Get Operix on Google Play — Android App Coming Soon. Click to jump to 14-day free trial on Web."
-        className="inline-flex h-[52px] min-w-[178px] cursor-pointer items-center gap-2.5 rounded-[8px] border border-[#A6A6A6] bg-[#000000] px-3.5 text-left text-white shadow-sm transition-all duration-150 hover:border-white/90 hover:brightness-110 active:translate-y-[1px]"
+      <a
+        href={SITE.playStoreUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Get Operix: Quotes, CRM & Biz OS on Google Play — Available Now on Android & Web"
+        className={`inline-flex h-[52px] min-w-[178px] max-w-full items-center gap-2.5 rounded-[8px] border border-[#9E7827] bg-[#000000] px-3.5 text-left text-white shadow-sm transition-all duration-150 hover:border-[#C8A24A] hover:brightness-110 active:translate-y-[1px] ${
+          fullWidthMobile ? "w-full justify-center sm:w-auto sm:justify-start" : ""
+        }`}
       >
         <GooglePlayPrismIcon className="h-[26px] w-[26px] shrink-0" />
         <span className="flex flex-col leading-none">
@@ -85,72 +76,10 @@ export function GooglePlayBadge({
             Google Play
           </span>
         </span>
-      </button>
+      </a>
       <span className="mt-1.5 text-[11px] font-medium tracking-wide opx-body">
-        Android App • Coming Soon
+        Available Now on Android &amp; Web
       </span>
-    </div>
-  );
-}
-
-export function GooglePlayToastHost() {
-  const [message, setMessage] = useState<string | null>(null);
-  const timerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const handleToast = (event: Event) => {
-      const customEvent = event as CustomEvent<{ message?: string }>;
-      const nextMessage = customEvent.detail?.message ?? DEFAULT_TOAST_MESSAGE;
-      setMessage(nextMessage);
-
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-      }
-      timerRef.current = window.setTimeout(() => {
-        setMessage(null);
-        timerRef.current = null;
-      }, 4500);
-    };
-
-    window.addEventListener(PLAY_TOAST_EVENT, handleToast);
-    return () => {
-      window.removeEventListener(PLAY_TOAST_EVENT, handleToast);
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-      }
-    };
-  }, []);
-
-  if (!message) return null;
-
-  return (
-    <div
-      role="status"
-      aria-live="polite"
-      className="fixed bottom-5 left-1/2 z-[90] w-[calc(100%-2rem)] max-w-md -translate-x-1/2"
-    >
-      <div className="flex items-center justify-between gap-3 rounded-xl border border-[#8A661D] bg-[#07090E]/95 px-4 py-3 text-sm font-medium text-[#F8FAFC] shadow-2xl backdrop-blur-md">
-        <div className="flex items-center gap-2.5">
-          <span className="opx-gold-surface inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full">
-            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-          </span>
-          <span>{message}</span>
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            if (timerRef.current !== null) {
-              window.clearTimeout(timerRef.current);
-              timerRef.current = null;
-            }
-            setMessage(null);
-          }}
-          aria-label="Dismiss notification"
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#CBD5E1] transition-colors hover:bg-white/10 hover:text-white"
-        >
-          <X className="h-4 w-4" aria-hidden="true" />
-        </button>
-      </div>
     </div>
   );
 }

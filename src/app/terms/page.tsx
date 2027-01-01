@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "Terms of Service governing subscriptions, 14-day free trials, Zero-Spam rules, and acceptable use of Operix: Quotes, CRM & Biz OS.",
+    "Terms of Service governing subscriptions, 14-day free trials, Zero-Spam rules, and acceptable use of Operix: Quotes, CRM & Biz OS by Nuera Wealth Code (Pty) Ltd t/a Shongololo Digital.",
   alternates: {
     canonical: "/terms",
   },
@@ -100,7 +100,7 @@ export default function TermsPage() {
             href={SITE.agencyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold underline decoration-[#8A661D] underline-offset-2 opx-heading"
+            className="font-semibold underline decoration-[#9E7827] underline-offset-2 opx-heading"
           >
             {SITE.agencyUrl}
           </a>

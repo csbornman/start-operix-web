@@ -52,12 +52,14 @@ export function PlanPriceDisplay({ planId }: { planId: PlanDefinition["id"] }) {
     currency === "ZAR" ? plan.priceUsdDisplay : plan.priceZarDisplay;
 
   return (
-    <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-      <span className="text-3xl font-extrabold tracking-tight opx-heading sm:text-4xl">
-        {primary}
-      </span>
-      <span className="text-sm font-semibold opx-body">({secondary})</span>
-      <span className="opx-gold-badge ml-auto inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold">
+    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2">
+      <div className="flex flex-wrap items-baseline gap-x-2">
+        <span className="text-3xl font-extrabold tracking-tight opx-heading sm:text-4xl">
+          {primary}
+        </span>
+        <span className="text-sm font-semibold opx-body">({secondary})</span>
+      </div>
+      <span className="opx-gold-badge inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold sm:ml-auto">
         {plan.trialLabel}
       </span>
     </div>
@@ -90,11 +92,11 @@ export function SavingsComparisonPanel() {
       : `~$${totalUsd - 22}/mo`;
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="rounded-2xl border opx-border opx-canvas p-5">
+        <div className="min-w-0 rounded-2xl border opx-border opx-canvas p-5">
           <div className="flex items-center gap-2.5 text-sm font-bold opx-heading">
-            <Layers className="h-5 w-5 text-[#9E7827] dark:text-[#C8A24A]" aria-hidden="true" />
+            <Layers className="h-5 w-5 shrink-0 text-[#9E7827] dark:text-[#C8A24A]" aria-hidden="true" />
             <span>Replaces 4–6 Monthly Apps</span>
           </div>
           <p className="mt-2 text-2xl font-extrabold opx-heading">
@@ -106,12 +108,12 @@ export function SavingsComparisonPanel() {
           </p>
         </div>
 
-        <div className="opx-gold-accent-card overflow-hidden rounded-2xl border opx-canvas p-5">
+        <div className="opx-gold-accent-card min-w-0 overflow-hidden rounded-2xl border opx-canvas p-5">
           <div className="flex items-center gap-2.5 text-sm font-bold opx-heading">
-            <TrendingDown className="h-5 w-5 text-[#9E7827] dark:text-[#C8A24A]" aria-hidden="true" />
+            <TrendingDown className="h-5 w-5 shrink-0 text-[#9E7827] dark:text-[#C8A24A]" aria-hidden="true" />
             <span>Illustrative Software Savings</span>
           </div>
-          <p className="mt-2 text-2xl font-extrabold text-[#7A5A16] dark:text-[#C8A24A]">
+          <p className="mt-2 text-2xl font-extrabold text-[#9E7827] dark:text-[#C8A24A]">
             Up to {soloSavings} – {businessSavings}
           </p>
           <p className="mt-1 text-xs leading-relaxed opx-body">
@@ -121,9 +123,9 @@ export function SavingsComparisonPanel() {
           </p>
         </div>
 
-        <div className="rounded-2xl border opx-border opx-canvas p-5">
+        <div className="min-w-0 rounded-2xl border opx-border opx-canvas p-5">
           <div className="flex items-center gap-2.5 text-sm font-bold opx-heading">
-            <Clock className="h-5 w-5 text-[#9E7827] dark:text-[#C8A24A]" aria-hidden="true" />
+            <Clock className="h-5 w-5 shrink-0 text-[#9E7827] dark:text-[#C8A24A]" aria-hidden="true" />
             <span>Admin Time Recaptured</span>
           </div>
           <p className="mt-2 text-2xl font-extrabold opx-heading">
@@ -136,21 +138,21 @@ export function SavingsComparisonPanel() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border opx-border opx-canvas">
+      <div className="min-w-0 overflow-hidden rounded-2xl border opx-border opx-canvas">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[600px] border-collapse text-left text-sm">
+          <table className="w-full min-w-[580px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b opx-border opx-surface">
-                <th className="px-5 py-3.5 text-xs font-bold tracking-wider uppercase opx-heading">
+                <th className="px-4 py-3.5 text-xs font-bold tracking-wider uppercase opx-heading sm:px-5">
                   Separate Monthly Tool Replaced
                 </th>
-                <th className="px-5 py-3.5 text-xs font-bold tracking-wider uppercase opx-heading">
+                <th className="px-4 py-3.5 text-xs font-bold tracking-wider uppercase opx-heading sm:px-5">
                   Typical Stack
                 </th>
-                <th className="px-5 py-3.5 text-xs font-bold tracking-wider uppercase opx-heading">
+                <th className="px-4 py-3.5 text-xs font-bold tracking-wider uppercase opx-heading sm:px-5">
                   Illustrative Cost
                 </th>
-                <th className="px-5 py-3.5 text-xs font-bold tracking-wider uppercase opx-heading">
+                <th className="px-4 py-3.5 text-xs font-bold tracking-wider uppercase opx-heading sm:px-5">
                   Included Inside Operix
                 </th>
               </tr>
@@ -158,14 +160,14 @@ export function SavingsComparisonPanel() {
             <tbody className="divide-y divide-[color:var(--opx-border)]">
               {REPLACED_TOOLS.map((row) => (
                 <tr key={row.category}>
-                  <td className="px-5 py-3.5 font-semibold opx-heading">
+                  <td className="px-4 py-3.5 font-semibold opx-heading sm:px-5">
                     {row.category}
                   </td>
-                  <td className="px-5 py-3.5 opx-body">{row.typicalStack}</td>
-                  <td className="px-5 py-3.5 font-mono text-xs font-semibold opx-body">
+                  <td className="px-4 py-3.5 opx-body sm:px-5">{row.typicalStack}</td>
+                  <td className="px-4 py-3.5 font-mono text-xs font-semibold opx-body sm:px-5">
                     {formatAmount(row.estMonthlyZar, row.estMonthlyUsd)}
                   </td>
-                  <td className="px-5 py-3.5 font-semibold text-[#7A5A16] dark:text-[#C8A24A]">
+                  <td className="px-4 py-3.5 font-semibold text-[#9E7827] dark:text-[#C8A24A] sm:px-5">
                     {row.operixModule}
                   </td>
                 </tr>
@@ -173,13 +175,13 @@ export function SavingsComparisonPanel() {
             </tbody>
             <tfoot>
               <tr className="border-t-2 opx-border opx-surface">
-                <td className="px-5 py-4 font-bold opx-heading" colSpan={2}>
+                <td className="px-4 py-4 font-bold opx-heading sm:px-5" colSpan={2}>
                   Fragmented Multi-App Total vs. One Operix Biz OS
                 </td>
-                <td className="px-5 py-4 font-mono text-sm font-extrabold opx-heading">
+                <td className="px-4 py-4 font-mono text-sm font-extrabold opx-heading sm:px-5">
                   {formatAmount(totalZar, totalUsd)}
                 </td>
-                <td className="px-5 py-4 font-extrabold text-[#7A5A16] dark:text-[#C8A24A]">
+                <td className="px-4 py-4 font-extrabold text-[#9E7827] dark:text-[#C8A24A] sm:px-5">
                   {currency === "ZAR"
                     ? "R149/mo Solo • R399/mo Business"
                     : "~$9/mo Solo • ~$22/mo Business"}

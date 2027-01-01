@@ -68,11 +68,11 @@ export function ExpandableScreenshot({
   return (
     <>
       <figure
-        className={`group flex flex-col overflow-hidden rounded-2xl border opx-border opx-canvas shadow-sm transition-colors hover:border-[#8A661D] ${className ?? ""}`}
+        className={`group flex min-w-0 flex-col overflow-hidden rounded-2xl border opx-border opx-canvas shadow-sm transition-colors hover:border-[#9E7827] ${className ?? ""}`}
       >
-        <div className="flex items-center justify-between gap-2 border-b opx-border opx-surface px-4 py-2.5">
+        <div className="flex items-center justify-between gap-2 border-b opx-border opx-surface px-3.5 py-2.5 sm:px-4">
           <div className="min-w-0">
-            <p className="truncate text-[11px] font-bold tracking-wider text-[#7A5A16] uppercase dark:text-[#C8A24A]">
+            <p className="truncate text-[11px] font-bold tracking-wider text-[#9E7827] uppercase dark:text-[#C8A24A]">
               {eyebrow}
             </p>
             <p className="truncate text-sm font-extrabold opx-heading">
@@ -81,10 +81,10 @@ export function ExpandableScreenshot({
           </div>
           <span
             aria-hidden="true"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border opx-border opx-canvas px-2.5 py-1 text-[11px] font-semibold opx-body transition-colors group-hover:border-[#8A661D] group-hover:text-[#7A5A16] dark:group-hover:text-[#C8A24A]"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border opx-border opx-canvas px-2.5 py-1 text-[11px] font-semibold opx-body transition-colors group-hover:border-[#9E7827] group-hover:text-[#9E7827] dark:group-hover:text-[#C8A24A]"
           >
             <Maximize2 className="h-3.5 w-3.5" />
-            <span>Click to expand</span>
+            <span>Expand</span>
           </span>
         </div>
 
@@ -148,7 +148,7 @@ export function ExpandableScreenshot({
             >
               <div
                 onClick={(event) => event.stopPropagation()}
-                className="relative flex max-h-[94vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#8A661D]/80 bg-[#0F172A] text-[#F8FAFC] shadow-2xl"
+                className="relative flex max-h-[94vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#9E7827]/80 bg-[#0F172A] text-[#F8FAFC] shadow-2xl"
               >
                 <div className="flex items-center justify-between gap-3 border-b border-[#1E293B] bg-[#07090E] px-4 py-3 sm:px-5">
                   <div className="min-w-0">

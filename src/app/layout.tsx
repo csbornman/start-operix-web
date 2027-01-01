@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import React from "react";
 import "./globals.css";
 import { AssetSlot } from "@/components/AssetSlot";
-import { GooglePlayToastHost } from "@/components/GooglePlayBadge";
 import { PreferencesProvider } from "@/components/PreferencesProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -47,7 +46,7 @@ export const metadata: Metadata = {
         url: "/assets/og-start-operix.png",
         width: 1200,
         height: 630,
-        alt: "Operix: Quotes, CRM & Biz OS by Nuera Wealth Code (Pty) Ltd trading as Shongololo Digital",
+        alt: "Operix: Quotes, CRM & Biz OS by Nuera Wealth Code (Pty) Ltd t/a Shongololo Digital",
       },
     ],
   },
@@ -74,11 +73,11 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="flex min-h-screen flex-col antialiased selection:bg-[#C8A24A]/30 selection:text-[color:var(--opx-heading)]">
+      <body className="flex min-h-screen flex-col overflow-x-clip antialiased selection:bg-[#C8A24A]/30 selection:text-[color:var(--opx-heading)]">
         <PreferencesProvider>
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:border focus:border-[#8A661D] focus:bg-[linear-gradient(135deg,#9E7827_0%,#C8A24A_48%,#8A661D_100%)] focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-[#07090E] focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:border focus:border-[#9E7827] focus:bg-[linear-gradient(135deg,#9E7827_0%,#C8A24A_50%,#9E7827_100%)] focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-[#07090E] focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
           >
             Skip to main content
           </a>
@@ -87,11 +86,11 @@ export default function RootLayout({
               <AssetSlot
                 name="crest-shongololo.png"
                 priority
-                imgClassName="h-10 w-10 shrink-0 rounded-lg object-contain"
+                imgClassName="h-9 w-9 shrink-0 rounded-lg object-contain sm:h-10 sm:w-10"
               />
             }
           />
-          <main id="main-content" className="flex-1">
+          <main id="main-content" className="min-w-0 flex-1">
             {children}
           </main>
           <SiteFooter
@@ -102,7 +101,6 @@ export default function RootLayout({
               />
             }
           />
-          <GooglePlayToastHost />
         </PreferencesProvider>
       </body>
     </html>

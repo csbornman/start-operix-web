@@ -105,12 +105,12 @@ export default function HomePage() {
       />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b opx-border opx-canvas">
+      <section className="relative overflow-x-clip border-b opx-border opx-canvas">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6">
-              <div className="opx-gold-badge inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wide uppercase">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <div className="min-w-0 lg:col-span-6">
+              <div className="opx-gold-badge inline-flex max-w-full items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wide uppercase">
+                <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>Built for Trades, Workshops, Salons &amp; Solo Operators</span>
               </div>
 
@@ -126,33 +126,33 @@ export default function HomePage() {
                 estimating from one fast workspace on Web, Android, and iOS.
               </p>
 
-              <div className="mt-7 flex flex-col items-start gap-3.5 sm:flex-row sm:flex-wrap sm:items-start">
+              <div className="mt-7 flex flex-col items-stretch gap-3.5 sm:flex-row sm:flex-wrap sm:items-start">
                 <Link
                   href="#pricing"
                   className="opx-btn-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 text-base sm:w-auto"
                 >
                   <span>Start 14-Day Free Trial</span>
-                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                  <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
                 </Link>
-                <GooglePlayBadge />
+                <GooglePlayBadge fullWidthMobile />
                 <Link
                   href="#walkthroughs"
                   className="opx-btn-secondary inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 text-base sm:w-auto"
                 >
                   <Play
-                    className="h-4 w-4 text-[#9E7827] dark:text-[#C8A24A]"
+                    className="h-4 w-4 shrink-0 text-[#9E7827] dark:text-[#C8A24A]"
                     aria-hidden="true"
                   />
                   <span>Watch 30s Trade Walkthroughs</span>
                 </Link>
               </div>
 
-              <p className="mt-4 text-xs font-medium opx-body sm:text-sm">
+              <p className="mt-4 break-words text-xs font-medium opx-body sm:text-sm">
                 {SITE.trustMicrocopy}
               </p>
 
               <div className="mt-6 grid grid-cols-2 gap-3 border-t opx-border pt-5 sm:grid-cols-3">
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-extrabold opx-heading">
                     Zero Ad Pixels
                   </p>
@@ -160,7 +160,7 @@ export default function HomePage() {
                     POPIA &amp; GDPR aligned
                   </p>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-extrabold opx-heading">
                     ZAR &amp; USD Ready
                   </p>
@@ -168,7 +168,7 @@ export default function HomePage() {
                     Verified Whop trials
                   </p>
                 </div>
-                <div className="col-span-2 sm:col-span-1">
+                <div className="col-span-2 min-w-0 sm:col-span-1">
                   <p className="text-sm font-extrabold opx-heading">
                     SARS 2026/27 &amp; Global
                   </p>
@@ -179,7 +179,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <AssetSlot
                 name="hero-operix-ui.webp"
                 variant="hero"
@@ -196,10 +196,10 @@ export default function HomePage() {
         id="what-you-get"
         className="scroll-mt-24 border-b opx-border opx-surface"
       >
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold tracking-wider text-[#7A5A16] uppercase dark:text-[#C8A24A]">
+            <div className="min-w-0 max-w-2xl">
+              <p className="text-xs font-bold tracking-wider text-[#9E7827] uppercase dark:text-[#C8A24A]">
                 What You Get Inside Operix
               </p>
               <h2 className="mt-2 text-2xl font-extrabold tracking-tight opx-heading sm:text-4xl">
@@ -220,15 +220,15 @@ export default function HomePage() {
             {PLANS.map((plan) => (
               <div
                 key={plan.id}
-                className={`flex flex-col justify-between gap-5 overflow-hidden rounded-2xl border p-5 sm:p-6 ${
+                className={`flex min-w-0 flex-col justify-between gap-5 overflow-hidden rounded-2xl border p-5 sm:p-6 ${
                   plan.featured
                     ? "opx-gold-accent-card opx-canvas shadow-md"
                     : "opx-border opx-canvas"
                 }`}
               >
-                <div>
+                <div className="min-w-0">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold tracking-wider text-[#7A5A16] uppercase dark:text-[#C8A24A]">
+                    <span className="text-xs font-bold tracking-wider text-[#9E7827] uppercase dark:text-[#C8A24A]">
                       {plan.audience}
                     </span>
                     {plan.badge ? (
@@ -243,7 +243,7 @@ export default function HomePage() {
                   </div>
 
                   <div className="mt-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-                    <div>
+                    <div className="min-w-0">
                       <h3 className="text-lg font-extrabold opx-heading sm:text-xl">
                         {plan.name}
                       </h3>
@@ -256,7 +256,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-xs font-semibold opx-body">
                     {plan.id === "solo"
                       ? "Includes all 7 Solo & Business modules below"
@@ -268,13 +268,13 @@ export default function HomePage() {
                     rel="noopener noreferrer"
                     className={`${
                       plan.featured ? "opx-btn-primary" : "opx-btn-secondary"
-                    } inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 text-sm`}
+                    } inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl px-5 text-sm sm:w-auto`}
                   >
                     <span>
                       Start Free Trial (
                       {plan.id === "solo" ? "Solo" : "Business OS"})
                     </span>
-                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -284,8 +284,8 @@ export default function HomePage() {
           {/* Complete 10-Module Directory */}
           <div className="mt-14">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <p className="text-xs font-bold tracking-wider text-[#7A5A16] uppercase dark:text-[#C8A24A]">
+              <div className="min-w-0">
+                <p className="text-xs font-bold tracking-wider text-[#9E7827] uppercase dark:text-[#C8A24A]">
                   Complete Functions &amp; Modules Directory
                 </p>
                 <h3 className="mt-1.5 text-xl font-extrabold tracking-tight opx-heading sm:text-2xl">
@@ -310,17 +310,17 @@ export default function HomePage() {
                 return (
                   <article
                     key={mod.id}
-                    className={`flex gap-4 overflow-hidden rounded-2xl border p-5 transition-colors ${
+                    className={`flex min-w-0 gap-3.5 overflow-hidden rounded-2xl border p-4 transition-colors sm:gap-4 sm:p-5 ${
                       mod.featured
                         ? "opx-gold-accent-card opx-canvas shadow-sm"
-                        : "opx-border opx-canvas hover:border-[#8A661D]/80"
+                        : "opx-border opx-canvas hover:border-[#9E7827]/80"
                     }`}
                   >
                     <div
                       className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
                         mod.featured || isBusinessOnly
                           ? "opx-gold-surface"
-                          : "opx-border opx-surface text-[#7A5A16] dark:text-[#C8A24A]"
+                          : "opx-border opx-surface text-[#9E7827] dark:text-[#C8A24A]"
                       }`}
                     >
                       <Icon className="h-5 w-5" aria-hidden={true} />
@@ -328,7 +328,7 @@ export default function HomePage() {
 
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-bold tracking-wider text-[#7A5A16] dark:text-[#C8A24A]">
+                        <span className="font-mono text-[11px] font-bold tracking-wider text-[#9E7827] dark:text-[#C8A24A]">
                           MODULE {mod.number}
                           {mod.featured ? " • CORE PIPELINE" : ""}
                         </span>
@@ -359,7 +359,7 @@ export default function HomePage() {
           {/* Expanded Click-to-Zoom App Screenshots */}
           <div className="mt-14">
             <div className="max-w-2xl">
-              <p className="text-xs font-bold tracking-wider text-[#7A5A16] uppercase dark:text-[#C8A24A]">
+              <p className="text-xs font-bold tracking-wider text-[#9E7827] uppercase dark:text-[#C8A24A]">
                 Real Operix Interface
               </p>
               <h3 className="mt-1.5 text-xl font-extrabold tracking-tight opx-heading sm:text-2xl">
@@ -403,9 +403,9 @@ export default function HomePage() {
         id="walkthroughs"
         className="scroll-mt-24 border-b opx-border opx-canvas"
       >
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold tracking-wider text-[#7A5A16] uppercase dark:text-[#C8A24A]">
+            <p className="text-xs font-bold tracking-wider text-[#9E7827] uppercase dark:text-[#C8A24A]">
               5-Trade 30-Second Walkthroughs
             </p>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight opx-heading sm:text-4xl">
@@ -425,19 +425,19 @@ export default function HomePage() {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-2xl border opx-border opx-surface p-5 transition-colors hover:border-[#8A661D]"
+                className="group flex min-w-0 flex-col justify-between rounded-2xl border opx-border opx-surface p-5 transition-colors hover:border-[#9E7827]"
               >
-                <div>
+                <div className="min-w-0">
                   <div className="flex items-center justify-between gap-2">
                     <span className="opx-gold-badge inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold">
                       0{idx + 1} • {item.duration}
                     </span>
-                    <span className="opx-gold-surface inline-flex h-11 w-11 items-center justify-center rounded-full transition-transform group-hover:scale-105 group-hover:brightness-110">
+                    <span className="opx-gold-surface inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-transform group-hover:scale-105 group-hover:brightness-110">
                       <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
                     </span>
                   </div>
 
-                  <p className="mt-4 text-xs font-bold tracking-wide text-[#7A5A16] uppercase dark:text-[#C8A24A]">
+                  <p className="mt-4 text-xs font-bold tracking-wide text-[#9E7827] uppercase dark:text-[#C8A24A]">
                     {item.trade}
                   </p>
                   <h3 className="mt-1 text-base font-extrabold opx-heading">
@@ -448,9 +448,9 @@ export default function HomePage() {
                   </p>
                 </div>
 
-                <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#7A5A16] dark:text-[#C8A24A]">
+                <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#9E7827] dark:text-[#C8A24A]">
                   <span>Watch on YouTube Shorts</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </div>
               </a>
             ))}
@@ -463,10 +463,10 @@ export default function HomePage() {
         id="savings"
         className="scroll-mt-24 border-b opx-border opx-surface"
       >
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold tracking-wider text-[#7A5A16] uppercase dark:text-[#C8A24A]">
+            <div className="min-w-0 max-w-2xl">
+              <p className="text-xs font-bold tracking-wider text-[#9E7827] uppercase dark:text-[#C8A24A]">
                 Savings &amp; ROI Consolidation
               </p>
               <h2 className="mt-2 text-2xl font-extrabold tracking-tight opx-heading sm:text-4xl">
@@ -481,7 +481,7 @@ export default function HomePage() {
             <CurrencySelectorBar />
           </div>
 
-          <div className="mt-10">
+          <div className="mt-10 min-w-0">
             <SavingsComparisonPanel />
           </div>
         </div>
@@ -492,9 +492,9 @@ export default function HomePage() {
         id="legal-tax"
         className="scroll-mt-24 border-b opx-border opx-canvas"
       >
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="max-w-3xl">
-            <p className="text-xs font-bold tracking-wider text-[#7A5A16] uppercase dark:text-[#C8A24A]">
+            <p className="text-xs font-bold tracking-wider text-[#9E7827] uppercase dark:text-[#C8A24A]">
               Legal, Tax &amp; Compliance Architecture
             </p>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight opx-heading sm:text-4xl">
@@ -593,7 +593,7 @@ export default function HomePage() {
                   <Link
                     key={route.href}
                     href={route.href}
-                    className="inline-flex min-h-[44px] items-center rounded-xl border opx-border opx-canvas px-3.5 text-xs font-bold opx-heading transition-colors hover:border-[#8A661D]"
+                    className="inline-flex min-h-[44px] items-center rounded-xl border opx-border opx-canvas px-3.5 text-xs font-bold opx-heading transition-colors hover:border-[#9E7827]"
                   >
                     {route.label}
                   </Link>
@@ -609,9 +609,9 @@ export default function HomePage() {
         id="pricing"
         className="scroll-mt-24 border-b opx-border opx-surface"
       >
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold tracking-wider text-[#7A5A16] uppercase dark:text-[#C8A24A]">
+            <p className="text-xs font-bold tracking-wider text-[#9E7827] uppercase dark:text-[#C8A24A]">
               Transparent Pricing &amp; Verified Whop Checkout
             </p>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight opx-heading sm:text-4xl">
@@ -624,7 +624,7 @@ export default function HomePage() {
                 href={SITE.appUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold underline decoration-[#8A661D] underline-offset-2 opx-heading"
+                className="break-words font-semibold underline decoration-[#9E7827] underline-offset-2 opx-heading"
               >
                 operix.shongololodigital.com
               </a>
@@ -639,15 +639,15 @@ export default function HomePage() {
             {PLANS.map((plan) => (
               <div
                 key={plan.id}
-                className={`flex flex-col justify-between overflow-hidden rounded-2xl border p-6 sm:p-8 ${
+                className={`flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-5 sm:p-8 ${
                   plan.featured
                     ? "opx-gold-accent-card border-2 opx-canvas shadow-lg"
                     : "opx-border opx-canvas"
                 }`}
               >
-                <div>
+                <div className="min-w-0">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#7A5A16] uppercase dark:text-[#C8A24A]">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#9E7827] uppercase dark:text-[#C8A24A]">
                       {plan.featured ? (
                         <Wrench className="h-3.5 w-3.5" aria-hidden="true" />
                       ) : (
@@ -699,9 +699,9 @@ export default function HomePage() {
                     className="opx-btn-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 text-base"
                   >
                     <span>Start 14-Day Free Trial</span>
-                    <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                    <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
                   </a>
-                  <p className="mt-3 text-center text-xs font-medium leading-relaxed opx-body">
+                  <p className="mt-3 break-words text-center text-xs font-medium leading-relaxed opx-body">
                     {SITE.trustMicrocopy}
                   </p>
                 </div>
@@ -709,37 +709,56 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="mx-auto mt-8 flex max-w-3xl flex-col items-center justify-between gap-4 rounded-2xl border opx-border opx-canvas p-6 text-center sm:flex-row sm:text-left">
-            <div>
-              <h3 className="text-base font-extrabold opx-heading">
-                Questions before choosing Solo or Business &amp; Workshop OS?
+          {/* Contact & Enterprise Custom Setup / Demo Section */}
+          <div
+            id="contact"
+            className="mx-auto mt-8 flex max-w-5xl scroll-mt-24 flex-col items-start justify-between gap-5 rounded-2xl border opx-border opx-canvas p-5 sm:p-7 lg:flex-row lg:items-center"
+          >
+            <div className="min-w-0">
+              <p className="text-xs font-bold tracking-wider text-[#9E7827] uppercase dark:text-[#C8A24A]">
+                Contact &amp; Enterprise Onboarding
+              </p>
+              <h3 className="mt-1 text-base font-extrabold opx-heading sm:text-lg">
+                Need Custom Setup, Multi-Crew Onboarding, or a Guided Demo?
               </h3>
-              <p className="mt-1 text-sm opx-body">
-                Message Shongololo Digital directly on WhatsApp for quick
-                pre-sales guidance.
+              <p className="mt-1 max-w-2xl text-sm leading-relaxed opx-body">
+                Request a tailored Operix walkthrough for your workshop, team,
+                or multi-branch operation — or message Shongololo Digital
+                directly on WhatsApp for quick pre-sales guidance.
               </p>
             </div>
-            <a
-              href={SITE.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="opx-btn-secondary inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 text-sm"
-            >
-              <MessageCircle
-                className="h-4 w-4 text-[#9E7827] dark:text-[#C8A24A]"
-                aria-hidden="true"
-              />
-              <span>WhatsApp Pre-Sales Help</span>
-            </a>
+            <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+              <a
+                href={SITE.leadFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="opx-btn-gold-outline inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 text-sm sm:w-auto"
+              >
+                <span>Request Custom Setup / Demo</span>
+                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+              <a
+                href={SITE.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="opx-btn-secondary inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 text-sm sm:w-auto"
+              >
+                <MessageCircle
+                  className="h-4 w-4 shrink-0 text-[#9E7827] dark:text-[#C8A24A]"
+                  aria-hidden="true"
+                />
+                <span>WhatsApp Pre-Sales Help</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
       {/* FAQ Section */}
       <section id="faq" className="scroll-mt-24 opx-canvas">
-        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="text-center">
-            <p className="text-xs font-bold tracking-wider text-[#7A5A16] uppercase dark:text-[#C8A24A]">
+            <p className="text-xs font-bold tracking-wider text-[#9E7827] uppercase dark:text-[#C8A24A]">
               Frequently Asked Questions
             </p>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight opx-heading sm:text-4xl">
@@ -760,32 +779,32 @@ export default function HomePage() {
       {/* Bottom CTA Section */}
       <section className="border-t opx-border opx-surface">
         <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-          <div className="opx-gold-accent-card overflow-hidden rounded-2xl border opx-canvas p-7 text-center sm:p-10">
-            <div className="opx-gold-badge inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold tracking-wide uppercase">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>14-Day Free Trial • Instant Web Access</span>
+          <div className="opx-gold-accent-card overflow-hidden rounded-2xl border opx-canvas p-5 text-center sm:p-10">
+            <div className="opx-gold-badge inline-flex max-w-full items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold tracking-wide uppercase">
+              <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Available Now on Android &amp; Web • 14-Day Free Trial</span>
             </div>
 
             <h2 className="mt-4 text-2xl font-extrabold tracking-tight opx-heading sm:text-3xl">
               Run Quotes, CRM, Receipts &amp; Mileage From One Biz OS
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed opx-body sm:text-base">
-              Start your 14-day free trial on Web today with instant workspace
-              activation via Whop — zero lock-in contracts.
+              Start your 14-day free trial on Web or Android today with instant
+              workspace activation via Whop — zero lock-in contracts.
             </p>
 
-            <div className="mt-7 flex flex-col items-center justify-center gap-4 sm:flex-row sm:items-start">
+            <div className="mt-7 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-start">
               <Link
                 href="#pricing"
                 className="opx-btn-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 text-base sm:w-auto"
               >
                 <span>Start 14-Day Free Trial</span>
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
               </Link>
-              <GooglePlayBadge align="center" />
+              <GooglePlayBadge align="center" fullWidthMobile />
             </div>
 
-            <p className="mt-5 text-xs font-medium opx-body sm:text-sm">
+            <p className="mt-5 break-words text-xs font-medium opx-body sm:text-sm">
               {SITE.trustMicrocopy}
             </p>
           </div>
